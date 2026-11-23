@@ -26,7 +26,7 @@ import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-/** Gestion des profils académiques et des inscriptions de l'établissement connecté. */
+/** Gestion des profils acadÃ©miques et des inscriptions de l'Ã©tablissement connectÃ©. */
 @Named("gestionProfilsAcademiquesController")
 @ViewScoped
 public class GestionProfilsAcademiquesController implements Serializable {
@@ -66,7 +66,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
 
             List<Map<String, Object>> etudiants = new ArrayList<>();
             List<Etudiant> es = em.createQuery(
-                    "SELECT DISTINCT e FROM Etudiant e JOIN FETCH e.idUtilisateur u "
+                    "SELECT DISTINCT e FROM Etudiant e JOIN e.idUtilisateur u "
                             + "WHERE u.idEtablissement.idEtablissement=:etab "
                             + "ORDER BY u.nom,u.prenom",
                     Etudiant.class
@@ -88,7 +88,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
 
             List<Map<String, Object>> enseignants = new ArrayList<>();
             List<Enseignant> ens = em.createQuery(
-                    "SELECT DISTINCT e FROM Enseignant e JOIN FETCH e.idUtilisateur u "
+                    "SELECT DISTINCT e FROM Enseignant e JOIN e.idUtilisateur u "
                             + "WHERE u.idEtablissement.idEtablissement=:etab "
                             + "ORDER BY u.nom,u.prenom",
                     Enseignant.class
@@ -111,7 +111,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
 
             List<Map<String, Object>> responsables = new ArrayList<>();
             List<Responsable> rs = em.createQuery(
-                    "SELECT DISTINCT r FROM Responsable r JOIN FETCH r.idUtilisateur u "
+                    "SELECT DISTINCT r FROM Responsable r JOIN r.idUtilisateur u "
                             + "WHERE u.idEtablissement.idEtablissement=:etab "
                             + "ORDER BY u.nom,u.prenom",
                     Responsable.class
@@ -132,10 +132,10 @@ public class GestionProfilsAcademiquesController implements Serializable {
 
             List<Map<String, Object>> inscriptions = new ArrayList<>();
             List<Inscription> is = em.createQuery(
-                    "SELECT DISTINCT i FROM Inscription i JOIN FETCH i.idEtudiant e "
-                            + "JOIN FETCH e.idUtilisateur u JOIN FETCH i.idClasse c "
-                            + "JOIN FETCH c.idFiliere f JOIN FETCH c.idNiveau n "
-                            + "JOIN FETCH i.idAnnee a "
+                    "SELECT DISTINCT i FROM Inscription i JOIN i.idEtudiant e "
+                            + "JOIN e.idUtilisateur u JOIN i.idClasse c "
+                            + "JOIN c.idFiliere f JOIN c.idNiveau n "
+                            + "JOIN i.idAnnee a "
                             + "WHERE u.idEtablissement.idEtablissement=:etab "
                             + "ORDER BY a.dateDebut DESC,u.nom,u.prenom",
                     Inscription.class
@@ -168,13 +168,13 @@ public class GestionProfilsAcademiquesController implements Serializable {
             for (Etudiant e : es) {
                 Map<String, Object> m = new LinkedHashMap<>();
                 m.put("id", e.getIdEtudiant());
-                m.put("label", e.getMatricule() + " — " + nomComplet(e.getIdUtilisateur()));
+                m.put("label", e.getMatricule() + " â€” " + nomComplet(e.getIdUtilisateur()));
                 etudOpts.add(m);
             }
 
             List<Map<String, Object>> classOpts = new ArrayList<>();
             List<Classe> cs = em.createQuery(
-                    "SELECT c FROM Classe c JOIN FETCH c.idFiliere f JOIN FETCH c.idNiveau n "
+                    "SELECT c FROM Classe c JOIN c.idFiliere f JOIN c.idNiveau n "
                             + "WHERE f.idEtablissement.idEtablissement=:etab "
                             + "ORDER BY f.libelle,n.ordre,c.libelle",
                     Classe.class
@@ -236,23 +236,23 @@ public class GestionProfilsAcademiquesController implements Serializable {
                 case "creer-inscription" -> creerInscription(etab, false);
                 case "changer-classe" -> creerInscription(etab, true);
                 case "annuler-inscription" -> annulerInscription(etab);
-                default -> throw new IllegalArgumentException("Opération non reconnue.");
+                default -> throw new IllegalArgumentException("OpÃ©ration non reconnue.");
             }
 
             em.flush();
             chargerDonnees();
-            operationResult = "SUCCESS|Opération enregistrée avec succès.";
+            operationResult = "SUCCESS|OpÃ©ration enregistrÃ©e avec succÃ¨s.";
             reinitialiser();
         } catch (IllegalArgumentException e) {
             operationResult = "ERROR|" + e.getMessage();
         } catch (PersistenceException e) {
             e.printStackTrace();
             marquerRollback();
-            operationResult = "ERROR|Opération impossible : vérifie les doublons et les données liées.";
+            operationResult = "ERROR|OpÃ©ration impossible : vÃ©rifie les doublons et les donnÃ©es liÃ©es.";
         } catch (Exception e) {
             e.printStackTrace();
             marquerRollback();
-            operationResult = "ERROR|Une erreur est survenue pendant l'opération.";
+            operationResult = "ERROR|Une erreur est survenue pendant l'opÃ©ration.";
         }
     }
 
@@ -260,7 +260,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
         Etudiant e = em.find(Etudiant.class, id(profilId));
         if (e == null
                 || !etab.equals(e.getIdUtilisateur().getIdEtablissement().getIdEtablissement())) {
-            throw new IllegalArgumentException("Étudiant introuvable.");
+            throw new IllegalArgumentException("Ã‰tudiant introuvable.");
         }
 
         String mat = texte(matricule, "Matricule");
@@ -277,7 +277,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
                 .getSingleResult();
 
         if (n > 0) {
-            throw new IllegalArgumentException("Ce matricule est déjà utilisé.");
+            throw new IllegalArgumentException("Ce matricule est dÃ©jÃ  utilisÃ©.");
         }
         e.setMatricule(mat);
     }
@@ -303,13 +303,13 @@ public class GestionProfilsAcademiquesController implements Serializable {
                 .getSingleResult();
 
         if (n > 0) {
-            throw new IllegalArgumentException("Ce matricule est déjà utilisé.");
+            throw new IllegalArgumentException("Ce matricule est dÃ©jÃ  utilisÃ©.");
         }
 
         e.setMatricule(mat);
         e.setSpecialite(videVersNull(specialite));
         if (e.getSpecialite() != null) {
-            longueur(e.getSpecialite(), 150, "Spécialité");
+            longueur(e.getSpecialite(), 150, "SpÃ©cialitÃ©");
         }
     }
 
@@ -319,7 +319,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
         Long idAn = id(anneeId);
 
         Etudiant et = em.createQuery(
-                "SELECT e FROM Etudiant e JOIN FETCH e.idUtilisateur u "
+                "SELECT e FROM Etudiant e JOIN e.idUtilisateur u "
                         + "WHERE e.idEtudiant=:id "
                         + "AND u.idEtablissement.idEtablissement=:etab",
                 Etudiant.class
@@ -329,10 +329,10 @@ public class GestionProfilsAcademiquesController implements Serializable {
                 .getResultStream()
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Étudiant introuvable dans votre établissement."));
+                        "Ã‰tudiant introuvable dans votre Ã©tablissement."));
 
         Classe cl = em.createQuery(
-                "SELECT c FROM Classe c JOIN FETCH c.idFiliere f JOIN FETCH c.idNiveau n "
+                "SELECT c FROM Classe c JOIN c.idFiliere f JOIN c.idNiveau n "
                         + "WHERE c.idClasse=:id "
                         + "AND f.idEtablissement.idEtablissement=:etab "
                         + "AND n.idEtablissement.idEtablissement=:etab",
@@ -343,7 +343,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
                 .getResultStream()
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Classe invalide pour votre établissement."));
+                        "Classe invalide pour votre Ã©tablissement."));
 
         AnneeAcademique an = em.createQuery(
                 "SELECT a FROM AnneeAcademique a "
@@ -356,7 +356,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
                 .getResultStream()
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Année académique invalide."));
+                        "AnnÃ©e acadÃ©mique invalide."));
 
         List<Inscription> actives = em.createQuery(
                 "SELECT i FROM Inscription i "
@@ -372,18 +372,18 @@ public class GestionProfilsAcademiquesController implements Serializable {
         if (changement) {
             if (actives.isEmpty()) {
                 throw new IllegalArgumentException(
-                        "Aucune inscription active à changer pour cet étudiant et cette année.");
+                        "Aucune inscription active Ã  changer pour cet Ã©tudiant et cette annÃ©e.");
             }
 
             Inscription ancienne = actives.get(0);
             if (ancienne.getIdClasse().getIdClasse().equals(idCl)) {
                 throw new IllegalArgumentException(
-                        "L'étudiant est déjà inscrit dans cette classe.");
+                        "L'Ã©tudiant est dÃ©jÃ  inscrit dans cette classe.");
             }
             ancienne.setStatut("ANNULEE");
         } else if (!actives.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Cet étudiant possède déjà une inscription active pour cette année. "
+                    "Cet Ã©tudiant possÃ¨de dÃ©jÃ  une inscription active pour cette annÃ©e. "
                             + "Utilise le changement de classe.");
         }
 
@@ -405,7 +405,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
         }
         if (!"ACTIVE".equals(i.getStatut())) {
             throw new IllegalArgumentException(
-                    "Seule une inscription active peut être annulée.");
+                    "Seule une inscription active peut Ãªtre annulÃ©e.");
         }
         i.setStatut("ANNULEE");
     }
@@ -426,7 +426,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
         try {
             return Long.valueOf(String.valueOf(v));
         } catch (Exception e) {
-            throw new IllegalStateException("Établissement connecté introuvable.");
+            throw new IllegalStateException("Ã‰tablissement connectÃ© introuvable.");
         }
     }
 
@@ -465,7 +465,7 @@ public class GestionProfilsAcademiquesController implements Serializable {
     private void longueur(String s, int max, String label) {
         if (s.length() > max) {
             throw new IllegalArgumentException(
-                    label + " trop long (maximum " + max + " caractères).");
+                    label + " trop long (maximum " + max + " caractÃ¨res).");
         }
     }
 
@@ -586,3 +586,4 @@ public class GestionProfilsAcademiquesController implements Serializable {
         operationResult = v;
     }
 }
+

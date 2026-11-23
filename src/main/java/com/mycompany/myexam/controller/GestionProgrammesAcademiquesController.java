@@ -67,8 +67,8 @@ public class GestionProgrammesAcademiquesController implements Serializable {
         List<Map<String, Object>> programmes = new ArrayList<>();
         List<ProgrammeAcademique> liste = em.createQuery(
                 "SELECT p FROM ProgrammeAcademique p "
-                        + "JOIN FETCH p.idClasse c JOIN FETCH c.idFiliere f "
-                        + "JOIN FETCH c.idNiveau n JOIN FETCH p.idAnnee a "
+                        + "JOIN p.idClasse c JOIN c.idFiliere f "
+                        + "JOIN c.idNiveau n JOIN p.idAnnee a "
                         + "WHERE f.idEtablissement.idEtablissement=:e "
                         + "ORDER BY a.dateDebut DESC, f.libelle, n.ordre, "
                         + "c.libelle, p.version DESC",
@@ -93,7 +93,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
             List<Map<String, Object>> ues = new ArrayList<>();
             List<ProgrammeUe> puList = em.createQuery(
                     "SELECT pu FROM ProgrammeUe pu "
-                            + "JOIN FETCH pu.idUe JOIN FETCH pu.idSemestre "
+                            + "JOIN pu.idUe JOIN FETCH pu.idSemestre "
                             + "WHERE pu.idProgramme.idProgramme=:p "
                             + "ORDER BY pu.idSemestre.numero, pu.idUe.code",
                     ProgrammeUe.class
@@ -138,8 +138,8 @@ public class GestionProgrammesAcademiquesController implements Serializable {
 
         List<Map<String,Object>> classes=new ArrayList<>();
         for (Classe c : em.createQuery(
-                "SELECT c FROM Classe c JOIN FETCH c.idFiliere f "
-                        + "JOIN FETCH c.idNiveau n "
+                "SELECT c FROM Classe c JOIN c.idFiliere f "
+                        + "JOIN c.idNiveau n "
                         + "WHERE f.idEtablissement.idEtablissement=:e "
                         + "ORDER BY f.libelle,n.ordre,c.libelle",
                 Classe.class
@@ -150,7 +150,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                     "id",
                     c.getIdClasse(),
                     "label",
-                    c.getLibelle() + " — " + c.getIdFiliere().getLibelle()
+                    c.getLibelle() + " â€” " + c.getIdFiliere().getLibelle()
                             + " / " + c.getIdNiveau().getLibelle()
             ));
         }
@@ -205,7 +205,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                     "id",
                     u.getIdUe(),
                     "label",
-                    u.getCode() + " — " + u.getLibelle()
+                    u.getCode() + " â€” " + u.getLibelle()
             ));
         }
         uesOptionsJson = json(ues);
@@ -223,7 +223,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                     "id",
                     x.getIdMatiere(),
                     "label",
-                    x.getCode() + " — " + x.getLibelle()
+                    x.getCode() + " â€” " + x.getLibelle()
             ));
         }
         matieresOptionsJson = json(mats);
@@ -235,7 +235,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
             Long e = etablissementConnecte();
             if (e == null) {
                 throw new IllegalArgumentException(
-                        "Établissement de connexion introuvable.");
+                        "Ã‰tablissement de connexion introuvable.");
             }
 
             String op = txt(action).toUpperCase(Locale.ROOT);
@@ -247,7 +247,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                 case "RETIRER_UE" -> retirerUe(e);
                 case "AJOUTER_MATIERE" -> ajouterMatiere(e);
                 case "RETIRER_MATIERE" -> retirerMatiere(e);
-                default -> throw new IllegalArgumentException("Opération de programme inconnue.");
+                default -> throw new IllegalArgumentException("OpÃ©ration de programme inconnue.");
             }
 
             em.flush();
@@ -266,12 +266,12 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                 || !e.equals(c.getIdFiliere().getIdEtablissement()
                         .getIdEtablissement())) {
             throw new IllegalArgumentException(
-                    "Classe invalide ou hors de votre établissement.");
+                    "Classe invalide ou hors de votre Ã©tablissement.");
         }
         if (a == null
                 || !e.equals(a.getIdEtablissement().getIdEtablissement())) {
             throw new IllegalArgumentException(
-                    "Année académique invalide ou hors de votre établissement.");
+                    "AnnÃ©e acadÃ©mique invalide ou hors de votre Ã©tablissement.");
         }
 
         Long count = em.createQuery(
@@ -302,7 +302,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                 || !e.equals(p.getIdClasse().getIdFiliere()
                         .getIdEtablissement().getIdEtablissement())) {
             throw new IllegalArgumentException(
-                    "Programme introuvable dans votre établissement.");
+                    "Programme introuvable dans votre Ã©tablissement.");
         }
         return p;
     }
@@ -310,8 +310,8 @@ public class GestionProgrammesAcademiquesController implements Serializable {
     private void exigerBrouillon(ProgrammeAcademique p) {
         if (!"BROUILLON".equals(p.getStatut())) {
             throw new IllegalArgumentException(
-                    "Seul un programme en brouillon peut être modifié. "
-                            + "Créez une nouvelle version pour préserver l'historique.");
+                    "Seul un programme en brouillon peut Ãªtre modifiÃ©. "
+                            + "CrÃ©ez une nouvelle version pour prÃ©server l'historique.");
         }
     }
 
@@ -350,12 +350,12 @@ public class GestionProgrammesAcademiquesController implements Serializable {
             em.flush();
             if (!"BROUILLON".equals(p.getStatut())) {
                 throw new IllegalArgumentException(
-                        "Seul un brouillon peut être activé.");
+                        "Seul un brouillon peut Ãªtre activÃ©.");
             }
         } else {
             if ("ACTIF".equals(p.getStatut())) {
                 throw new IllegalArgumentException(
-                        "Un programme actif ne peut pas être archivé directement "
+                        "Un programme actif ne peut pas Ãªtre archivÃ© directement "
                                 + "tant qu'il est le programme courant. "
                                 + "Activez une nouvelle version.");
             }
@@ -376,7 +376,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
         if (u == null
                 || !e.equals(u.getIdEtablissement().getIdEtablissement())) {
             throw new IllegalArgumentException(
-                    "UE invalide ou hors établissement.");
+                    "UE invalide ou hors Ã©tablissement.");
         }
 
         Semestre s = em.find(Semestre.class, parse(semestreId));
@@ -397,7 +397,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                 .getSingleResult();
         if (n > 0) {
             throw new IllegalArgumentException(
-                    "Cette UE est déjà rattachée à ce semestre.");
+                    "Cette UE est dÃ©jÃ  rattachÃ©e Ã  ce semestre.");
         }
 
         ProgrammeUe pu = new ProgrammeUe();
@@ -436,8 +436,8 @@ public class GestionProgrammesAcademiquesController implements Serializable {
 
         if (eval > 0 || res > 0 || aff > 0) {
             throw new IllegalArgumentException(
-                    "Cette UE possède déjà des évaluations ou résultats "
-                            + "et ne peut pas être retirée.");
+                    "Cette UE possÃ¨de dÃ©jÃ  des Ã©valuations ou rÃ©sultats "
+                            + "et ne peut pas Ãªtre retirÃ©e.");
         }
         em.remove(pu);
     }
@@ -458,7 +458,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
         if (m == null
                 || !e.equals(m.getIdEtablissement().getIdEtablissement())) {
             throw new IllegalArgumentException(
-                    "Matière invalide ou hors établissement.");
+                    "MatiÃ¨re invalide ou hors Ã©tablissement.");
         }
 
         BigDecimal cr;
@@ -466,12 +466,12 @@ public class GestionProgrammesAcademiquesController implements Serializable {
             cr = new BigDecimal(credits.trim());
         } catch (Exception ex) {
             throw new IllegalArgumentException(
-                    "Le nombre de crédits est invalide.");
+                    "Le nombre de crÃ©dits est invalide.");
         }
         if (cr.signum() <= 0 || cr.scale() > 2) {
             throw new IllegalArgumentException(
-                    "Les crédits doivent être positifs avec au maximum "
-                            + "deux décimales.");
+                    "Les crÃ©dits doivent Ãªtre positifs avec au maximum "
+                            + "deux dÃ©cimales.");
         }
 
         Long n = em.createQuery(
@@ -485,7 +485,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                 .getSingleResult();
         if (n > 0) {
             throw new IllegalArgumentException(
-                    "Cette matière est déjà rattachée à cette UE.");
+                    "Cette matiÃ¨re est dÃ©jÃ  rattachÃ©e Ã  cette UE.");
         }
 
         UeMatiere um = new UeMatiere();
@@ -505,7 +505,7 @@ public class GestionProgrammesAcademiquesController implements Serializable {
                         um.getIdProgrammeUe().getIdProgramme()
                                 .getIdProgramme())) {
             throw new IllegalArgumentException(
-                    "Matière du programme introuvable.");
+                    "MatiÃ¨re du programme introuvable.");
         }
 
         Long eval = em.createQuery(
@@ -526,8 +526,8 @@ public class GestionProgrammesAcademiquesController implements Serializable {
 
         if (eval + res + aff > 0) {
             throw new IllegalArgumentException(
-                    "Cette matière est déjà liée à des évaluations, "
-                            + "résultats ou affectations.");
+                    "Cette matiÃ¨re est dÃ©jÃ  liÃ©e Ã  des Ã©valuations, "
+                            + "rÃ©sultats ou affectations.");
         }
         em.remove(um);
     }
@@ -582,14 +582,14 @@ public class GestionProgrammesAcademiquesController implements Serializable {
 
     private String message(String op) {
         return switch (op) {
-            case "CREER_PROGRAMME" -> "Nouvelle version créée en brouillon.";
+            case "CREER_PROGRAMME" -> "Nouvelle version crÃ©Ã©e en brouillon.";
             case "ACTIVER_PROGRAMME" ->
-                    "Programme activé. L'ancienne version active est archivée.";
-            case "ARCHIVER_PROGRAMME" -> "Programme archivé.";
-            case "AJOUTER_UE" -> "UE ajoutée au programme.";
-            case "RETIRER_UE" -> "UE retirée du brouillon.";
-            case "AJOUTER_MATIERE" -> "Matière et crédits ajoutés.";
-            default -> "Matière retirée du brouillon.";
+                    "Programme activÃ©. L'ancienne version active est archivÃ©e.";
+            case "ARCHIVER_PROGRAMME" -> "Programme archivÃ©.";
+            case "AJOUTER_UE" -> "UE ajoutÃ©e au programme.";
+            case "RETIRER_UE" -> "UE retirÃ©e du brouillon.";
+            case "AJOUTER_MATIERE" -> "MatiÃ¨re et crÃ©dits ajoutÃ©s.";
+            default -> "MatiÃ¨re retirÃ©e du brouillon.";
         };
     }
 
@@ -601,12 +601,12 @@ public class GestionProgrammesAcademiquesController implements Serializable {
 
         String m = t.getMessage();
         if (m == null || m.isBlank()) {
-            return "Opération impossible. "
-                    + "Vérifiez les dépendances et les données.";
+            return "OpÃ©ration impossible. "
+                    + "VÃ©rifiez les dÃ©pendances et les donnÃ©es.";
         }
         if (m.toLowerCase().contains("duplicate key")
                 || m.toLowerCase().contains("unique constraint")) {
-            return "Une version ou un rattachement identique existe déjà.";
+            return "Une version ou un rattachement identique existe dÃ©jÃ .";
         }
         return m;
     }
@@ -715,3 +715,4 @@ public class GestionProgrammesAcademiquesController implements Serializable {
         operationResult = v;
     }
 }
+
