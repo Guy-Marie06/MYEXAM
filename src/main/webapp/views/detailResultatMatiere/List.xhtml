@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListDetailResultatMatiereTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListDetailResultatMatiereEmpty}" rendered="#{detailResultatMatiereController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{detailResultatMatiereController.items.rowCount > 0}">
+                    <h:outputText value="#{detailResultatMatiereController.pagination.pageFirstItem + 1}..#{detailResultatMatiereController.pagination.pageLastItem + 1}/#{detailResultatMatiereController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{detailResultatMatiereController.previous}" value="#{bundle.Previous} #{detailResultatMatiereController.pagination.pageSize}" rendered="#{detailResultatMatiereController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{detailResultatMatiereController.next}" value="#{bundle.Next} #{detailResultatMatiereController.pagination.pageSize}" rendered="#{detailResultatMatiereController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{detailResultatMatiereController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDetailResultatMatiereTitle_idDetail}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idDetail}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDetailResultatMatiereTitle_ponderationAppliquee}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.ponderationAppliquee}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDetailResultatMatiereTitle_idNote}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idNote}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDetailResultatMatiereTitle_idResultatMatiere}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idResultatMatiere}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDetailResultatMatiereTitle_composante}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.composante}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDetailResultatMatiereTitle_contribution}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.contribution}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{detailResultatMatiereController.prepareView}" value="#{bundle.ListDetailResultatMatiereViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{detailResultatMatiereController.prepareEdit}" value="#{bundle.ListDetailResultatMatiereEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{detailResultatMatiereController.destroy}" value="#{bundle.ListDetailResultatMatiereDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{detailResultatMatiereController.prepareCreate}" value="#{bundle.ListDetailResultatMatiereCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListDetailResultatMatiereIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

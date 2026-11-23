@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewNoteTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewNoteLabel_idNote}"/>
+                    <h:outputText value="#{noteController.selected.idNote}" title="#{bundle.ViewNoteTitle_idNote}"/>
+                    <h:outputText value="#{bundle.ViewNoteLabel_dateSaisie}"/>
+                    <h:outputText value="#{noteController.selected.dateSaisie}" title="#{bundle.ViewNoteTitle_dateSaisie}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewNoteLabel_idEvaluation}"/>
+                    <h:outputText value="#{noteController.selected.idEvaluation}" title="#{bundle.ViewNoteTitle_idEvaluation}"/>
+                    <h:outputText value="#{bundle.ViewNoteLabel_idInscription}"/>
+                    <h:outputText value="#{noteController.selected.idInscription}" title="#{bundle.ViewNoteTitle_idInscription}"/>
+                    <h:outputText value="#{bundle.ViewNoteLabel_idSaisiePar}"/>
+                    <h:outputText value="#{noteController.selected.idSaisiePar}" title="#{bundle.ViewNoteTitle_idSaisiePar}"/>
+                    <h:outputText value="#{bundle.ViewNoteLabel_valeur}"/>
+                    <h:outputText value="#{noteController.selected.valeur}" title="#{bundle.ViewNoteTitle_valeur}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{noteController.destroyAndView}" value="#{bundle.ViewNoteDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewNoteEditLink}"/>
+                <br />
+                <h:commandLink action="#{noteController.prepareCreate}" value="#{bundle.ViewNoteCreateLink}" />
+                <br />
+                <h:commandLink action="#{noteController.prepareList}" value="#{bundle.ViewNoteShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewNoteIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

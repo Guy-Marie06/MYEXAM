@@ -1,0 +1,178 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Espace Étudiant - MYEXAM</title>
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+          rel="stylesheet"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <!-- CSS -->
+    <h:outputStylesheet library="css" name="etudiant.css"/>
+    <h:outputStylesheet library="css" name="header.css"/>
+    <h:outputStylesheet library="css" name="footer.css"/>
+</h:head>
+
+<h:body>
+
+<div class="app-shell">
+    
+     <!-- Superposition mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="#" class="brand" data-page="overview">
+
+                <div class="brand-symbol">
+                    <i class="fa-solid fa-graduation-cap"/>
+                </div>
+
+                <div class="brand-text">
+                    <span class="brand-name">MYEXAM</span>
+                    <span class="brand-subtitle">ESPACE ÉTUDIANT</span>
+                </div>
+            </a>
+
+            <button type="button" class="icon-button sidebar-close"
+                    id="sidebarClose" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"/>
+            </button>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar student-avatar">AM</div>
+
+            <div class="sidebar-profile-info">
+                <strong id="sidebarStudentName">Bob</strong>
+                <span>Étudiant</span>
+            </div>
+
+            <span class="online-indicator" title="Compte actif"></span>
+        </div>
+
+        <div class="nav-caption">ESPACE PERSONNEL</div>
+
+        <nav class="main-navigation" id="mainNavigation">
+
+            <button type="button" class="nav-link active" data-page="overview">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-house"/>
+                </span>
+                <span>Accueil</span>
+            </button>
+
+            <button type="button" class="nav-link" data-page="calendar">
+                <span class="nav-icon">
+                    <i class="fa-regular fa-calendar-days"/>
+                </span>
+                <span>Mon calendrier</span>
+            </button>
+
+            <button type="button" class="nav-link" data-page="results">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-chart-column"/>
+                </span>
+                <span>Mes résultats</span>
+            </button>
+
+            <button type="button" class="nav-link" data-page="bulletins">
+                <span class="nav-icon">
+                    <i class="fa-regular fa-file-pdf"/>
+                </span>
+                <span>Mes bulletins</span>
+            </button>
+
+            <div class="nav-caption nav-caption-secondary">MON COMPTE</div>
+
+            <button type="button" class="nav-link" data-page="profile">
+                <span class="nav-icon">
+                    <i class="fa-regular fa-user"/>
+                </span>
+                <span>Mon profil</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-regular fa-lightbulb"/>
+                </div>
+
+                <div>
+                    <strong>Besoin d'aide ?</strong>
+                    <p>Consultez votre espace régulièrement.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="footer-dot"></span>
+                <span>MYEXAM - Espace étudiant</span>
+            </div>
+            
+             
+            <h:form id="logoutForm">
+                    <h:commandLink
+                        action="#{authentificationController.seDeconnecter}"
+                        styleClass="nav-link"
+                        style="color: #F0785D; margin-top: 20px;">
+                        
+                        <f:ajax disabled="true"/>
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+
+                    <span>Déconnexion</span>
+
+                    </h:commandLink>
+            </h:form>
+            
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-wrapper">
+
+        <ui:include src="/interfaces/components/header.xhtml"/>
+        
+        <section class="page-content" id="pageContent">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <span>Chargement de l'espace étudiant...</span>
+            </div>
+        </section>
+
+        <ui:include src="/interfaces/components/footer.xhtml"/>
+
+    </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+<!-- MODALS -->
+<div id="modalRoot"></div>
+
+<!-- JavaScript -->
+<h:outputScript library="js" name="etudiant.js" target="body"/>
+
+</h:body>
+</html>

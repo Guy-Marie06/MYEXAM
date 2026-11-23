@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateRegleNotationTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateRegleNotationLabel_idRegleNotation}" for="idRegleNotation" />
+                    <h:inputText id="idRegleNotation" value="#{regleNotationController.selected.idRegleNotation}" title="#{bundle.CreateRegleNotationTitle_idRegleNotation}" required="true" requiredMessage="#{bundle.CreateRegleNotationRequiredMessage_idRegleNotation}"/>
+                    <h:outputLabel value="#{bundle.CreateRegleNotationLabel_typeEvaluation}" for="typeEvaluation" />
+                    <h:inputText id="typeEvaluation" value="#{regleNotationController.selected.typeEvaluation}" title="#{bundle.CreateRegleNotationTitle_typeEvaluation}" required="true" requiredMessage="#{bundle.CreateRegleNotationRequiredMessage_typeEvaluation}"/>
+                    <h:outputLabel value="#{bundle.CreateRegleNotationLabel_dateDebut}" for="dateDebut" />
+                    <h:inputText id="dateDebut" value="#{regleNotationController.selected.dateDebut}" title="#{bundle.CreateRegleNotationTitle_dateDebut}" required="true" requiredMessage="#{bundle.CreateRegleNotationRequiredMessage_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateRegleNotationLabel_dateFin}" for="dateFin" />
+                    <h:inputText id="dateFin" value="#{regleNotationController.selected.dateFin}" title="#{bundle.CreateRegleNotationTitle_dateFin}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateRegleNotationLabel_idEtablissement}" for="idEtablissement" />
+                    <h:selectOneMenu id="idEtablissement" value="#{regleNotationController.selected.idEtablissement}" title="#{bundle.CreateRegleNotationTitle_idEtablissement}" required="true" requiredMessage="#{bundle.CreateRegleNotationRequiredMessage_idEtablissement}">
+                        <f:selectItems value="#{etablissementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateRegleNotationLabel_idProgramme}" for="idProgramme" />
+                    <h:selectOneMenu id="idProgramme" value="#{regleNotationController.selected.idProgramme}" title="#{bundle.CreateRegleNotationTitle_idProgramme}" >
+                        <f:selectItems value="#{programmeAcademiqueController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateRegleNotationLabel_composante}" for="composante" />
+                    <h:inputText id="composante" value="#{regleNotationController.selected.composante}" title="#{bundle.CreateRegleNotationTitle_composante}" required="true" requiredMessage="#{bundle.CreateRegleNotationRequiredMessage_composante}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{regleNotationController.create}" value="#{bundle.CreateRegleNotationSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{regleNotationController.prepareList}" value="#{bundle.CreateRegleNotationShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateRegleNotationIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

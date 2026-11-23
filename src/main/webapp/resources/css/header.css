@@ -1,0 +1,180 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : 9 nov. 2026, 00:41:29
+    Author     : ADMIN
+*/
+
+:root {
+    --graphite: #191B24;
+    --graphite-soft: #242733;
+    --graphite-light: #303442;
+
+    --ivory: #F3F0E8;
+    --ivory-light: #FAF9F5;
+    --white: #FFFFFF;
+
+    --lime: #D5ED72;
+    --lime-dark: #B9D451;
+
+    --coral: #F0785D;
+    --coral-soft: #FFF0EB;
+
+    --text: #252733;
+    --text-soft: #686B77;
+    --text-muted: #9699A3;
+
+    --border: #E9E7E0;
+    --border-dark: rgba(255,255,255,.08);
+
+    --success: #438A68;
+    --success-soft: #EAF5EF;
+
+    --warning: #BA8734;
+    --warning-soft: #FFF5DF;
+
+    --danger: #C45E51;
+    --danger-soft: #FCEDE9;
+
+    --blue-soft: #EEF0F9;
+
+    --sidebar-width: 258px;
+
+    --radius-sm: 10px;
+    --radius-md: 15px;
+    --radius-lg: 20px;
+    --radius-xl: 25px;
+
+    --shadow-sm: 0 3px 12px rgba(25,27,36,.04);
+    --shadow-md: 0 10px 30px rgba(25,27,36,.07);
+    --shadow-lg: 0 20px 55px rgba(25,27,36,.13);
+
+    --transition: .25s ease;
+}
+
+.topbar {
+    height: 77px;
+    min-height: 77px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 38px;
+    background: var(--ivory-light);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.breadcrumb i {
+    font-size: 9px;
+}
+
+.breadcrumb strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.topbar-right {
+    gap: 22px;
+}
+
+.topbar-search {
+    width: 245px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.topbar-search:focus-within {
+    border-color: var(--lime-dark);
+    box-shadow: 0 0 0 3px rgba(213,237,114,.15);
+}
+
+.topbar-search > i {
+    font-size: 12px;
+}
+
+.topbar-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 11px;
+    color: var(--text);
+}
+
+.topbar-search kbd {
+    padding: 3px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--ivory-light);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.topbar-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-soft);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.topbar-date i {
+    color: var(--coral);
+    font-size: 13px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 18px;
+    border-left: 1px solid var(--border);
+}
+
+.topbar-avatar {
+    color: var(--graphite);
+    background: var(--lime);
+}
+
+.topbar-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.topbar-user-info strong {
+    font-size: 11px;
+    color: var(--text);
+}
+
+.topbar-user-info span {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+

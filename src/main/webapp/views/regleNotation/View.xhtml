@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewRegleNotationTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewRegleNotationLabel_idRegleNotation}"/>
+                    <h:outputText value="#{regleNotationController.selected.idRegleNotation}" title="#{bundle.ViewRegleNotationTitle_idRegleNotation}"/>
+                    <h:outputText value="#{bundle.ViewRegleNotationLabel_typeEvaluation}"/>
+                    <h:outputText value="#{regleNotationController.selected.typeEvaluation}" title="#{bundle.ViewRegleNotationTitle_typeEvaluation}"/>
+                    <h:outputText value="#{bundle.ViewRegleNotationLabel_dateDebut}"/>
+                    <h:outputText value="#{regleNotationController.selected.dateDebut}" title="#{bundle.ViewRegleNotationTitle_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewRegleNotationLabel_dateFin}"/>
+                    <h:outputText value="#{regleNotationController.selected.dateFin}" title="#{bundle.ViewRegleNotationTitle_dateFin}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewRegleNotationLabel_idEtablissement}"/>
+                    <h:outputText value="#{regleNotationController.selected.idEtablissement}" title="#{bundle.ViewRegleNotationTitle_idEtablissement}"/>
+                    <h:outputText value="#{bundle.ViewRegleNotationLabel_idProgramme}"/>
+                    <h:outputText value="#{regleNotationController.selected.idProgramme}" title="#{bundle.ViewRegleNotationTitle_idProgramme}"/>
+                    <h:outputText value="#{bundle.ViewRegleNotationLabel_composante}"/>
+                    <h:outputText value="#{regleNotationController.selected.composante}" title="#{bundle.ViewRegleNotationTitle_composante}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{regleNotationController.destroyAndView}" value="#{bundle.ViewRegleNotationDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewRegleNotationEditLink}"/>
+                <br />
+                <h:commandLink action="#{regleNotationController.prepareCreate}" value="#{bundle.ViewRegleNotationCreateLink}" />
+                <br />
+                <h:commandLink action="#{regleNotationController.prepareList}" value="#{bundle.ViewRegleNotationShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewRegleNotationIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

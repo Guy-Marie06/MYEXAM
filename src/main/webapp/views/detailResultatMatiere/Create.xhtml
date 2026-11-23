@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateDetailResultatMatiereTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateDetailResultatMatiereLabel_idDetail}" for="idDetail" />
+                    <h:inputText id="idDetail" value="#{detailResultatMatiereController.selected.idDetail}" title="#{bundle.CreateDetailResultatMatiereTitle_idDetail}" required="true" requiredMessage="#{bundle.CreateDetailResultatMatiereRequiredMessage_idDetail}"/>
+                    <h:outputLabel value="#{bundle.CreateDetailResultatMatiereLabel_ponderationAppliquee}" for="ponderationAppliquee" />
+                    <h:inputText id="ponderationAppliquee" value="#{detailResultatMatiereController.selected.ponderationAppliquee}" title="#{bundle.CreateDetailResultatMatiereTitle_ponderationAppliquee}" required="true" requiredMessage="#{bundle.CreateDetailResultatMatiereRequiredMessage_ponderationAppliquee}"/>
+                    <h:outputLabel value="#{bundle.CreateDetailResultatMatiereLabel_idNote}" for="idNote" />
+                    <h:selectOneMenu id="idNote" value="#{detailResultatMatiereController.selected.idNote}" title="#{bundle.CreateDetailResultatMatiereTitle_idNote}" required="true" requiredMessage="#{bundle.CreateDetailResultatMatiereRequiredMessage_idNote}">
+                        <f:selectItems value="#{noteController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateDetailResultatMatiereLabel_idResultatMatiere}" for="idResultatMatiere" />
+                    <h:selectOneMenu id="idResultatMatiere" value="#{detailResultatMatiereController.selected.idResultatMatiere}" title="#{bundle.CreateDetailResultatMatiereTitle_idResultatMatiere}" required="true" requiredMessage="#{bundle.CreateDetailResultatMatiereRequiredMessage_idResultatMatiere}">
+                        <f:selectItems value="#{resultatMatiereController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateDetailResultatMatiereLabel_composante}" for="composante" />
+                    <h:inputText id="composante" value="#{detailResultatMatiereController.selected.composante}" title="#{bundle.CreateDetailResultatMatiereTitle_composante}" required="true" requiredMessage="#{bundle.CreateDetailResultatMatiereRequiredMessage_composante}"/>
+                    <h:outputLabel value="#{bundle.CreateDetailResultatMatiereLabel_contribution}" for="contribution" />
+                    <h:inputText id="contribution" value="#{detailResultatMatiereController.selected.contribution}" title="#{bundle.CreateDetailResultatMatiereTitle_contribution}" required="true" requiredMessage="#{bundle.CreateDetailResultatMatiereRequiredMessage_contribution}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{detailResultatMatiereController.create}" value="#{bundle.CreateDetailResultatMatiereSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{detailResultatMatiereController.prepareList}" value="#{bundle.CreateDetailResultatMatiereShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateDetailResultatMatiereIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

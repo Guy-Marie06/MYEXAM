@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditNoteTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditNoteLabel_idNote}" for="idNote" />
+                    <h:inputText id="idNote" value="#{noteController.selected.idNote}" title="#{bundle.EditNoteTitle_idNote}" required="true" requiredMessage="#{bundle.EditNoteRequiredMessage_idNote}"/>
+                    <h:outputLabel value="#{bundle.EditNoteLabel_dateSaisie}" for="dateSaisie" />
+                    <h:inputText id="dateSaisie" value="#{noteController.selected.dateSaisie}" title="#{bundle.EditNoteTitle_dateSaisie}" required="true" requiredMessage="#{bundle.EditNoteRequiredMessage_dateSaisie}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.EditNoteLabel_idEvaluation}" for="idEvaluation" />
+                    <h:selectOneMenu id="idEvaluation" value="#{noteController.selected.idEvaluation}" title="#{bundle.EditNoteTitle_idEvaluation}" required="true" requiredMessage="#{bundle.EditNoteRequiredMessage_idEvaluation}">
+                        <f:selectItems value="#{evaluationController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditNoteLabel_idInscription}" for="idInscription" />
+                    <h:selectOneMenu id="idInscription" value="#{noteController.selected.idInscription}" title="#{bundle.EditNoteTitle_idInscription}" required="true" requiredMessage="#{bundle.EditNoteRequiredMessage_idInscription}">
+                        <f:selectItems value="#{inscriptionController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditNoteLabel_idSaisiePar}" for="idSaisiePar" />
+                    <h:selectOneMenu id="idSaisiePar" value="#{noteController.selected.idSaisiePar}" title="#{bundle.EditNoteTitle_idSaisiePar}" required="true" requiredMessage="#{bundle.EditNoteRequiredMessage_idSaisiePar}">
+                        <f:selectItems value="#{utilisateurController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditNoteLabel_valeur}" for="valeur" />
+                    <h:inputText id="valeur" value="#{noteController.selected.valeur}" title="#{bundle.EditNoteTitle_valeur}" required="true" requiredMessage="#{bundle.EditNoteRequiredMessage_valeur}"/>
+                </h:panelGrid>
+                <h:commandLink action="#{noteController.update}" value="#{bundle.EditNoteSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditNoteViewLink}"/>
+                <br />
+                <h:commandLink action="#{noteController.prepareList}" value="#{bundle.EditNoteShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditNoteIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

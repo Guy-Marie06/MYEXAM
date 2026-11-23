@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListUeMatiereTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListUeMatiereEmpty}" rendered="#{ueMatiereController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{ueMatiereController.items.rowCount > 0}">
+                    <h:outputText value="#{ueMatiereController.pagination.pageFirstItem + 1}..#{ueMatiereController.pagination.pageLastItem + 1}/#{ueMatiereController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{ueMatiereController.previous}" value="#{bundle.Previous} #{ueMatiereController.pagination.pageSize}" rendered="#{ueMatiereController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{ueMatiereController.next}" value="#{bundle.Next} #{ueMatiereController.pagination.pageSize}" rendered="#{ueMatiereController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{ueMatiereController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUeMatiereTitle_idUeMatiere}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idUeMatiere}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUeMatiereTitle_idMatiere}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idMatiere}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUeMatiereTitle_idProgrammeUe}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idProgrammeUe}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUeMatiereTitle_credits}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.credits}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{ueMatiereController.prepareView}" value="#{bundle.ListUeMatiereViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{ueMatiereController.prepareEdit}" value="#{bundle.ListUeMatiereEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{ueMatiereController.destroy}" value="#{bundle.ListUeMatiereDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{ueMatiereController.prepareCreate}" value="#{bundle.ListUeMatiereCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListUeMatiereIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

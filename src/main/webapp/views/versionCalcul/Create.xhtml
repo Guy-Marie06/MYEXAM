@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateVersionCalculTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_idVersionCalcul}" for="idVersionCalcul" />
+                    <h:inputText id="idVersionCalcul" value="#{versionCalculController.selected.idVersionCalcul}" title="#{bundle.CreateVersionCalculTitle_idVersionCalcul}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_idVersionCalcul}"/>
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_numeroVersion}" for="numeroVersion" />
+                    <h:inputText id="numeroVersion" value="#{versionCalculController.selected.numeroVersion}" title="#{bundle.CreateVersionCalculTitle_numeroVersion}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_numeroVersion}"/>
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_dateCalcul}" for="dateCalcul" />
+                    <h:inputText id="dateCalcul" value="#{versionCalculController.selected.dateCalcul}" title="#{bundle.CreateVersionCalculTitle_dateCalcul}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_dateCalcul}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_idInscription}" for="idInscription" />
+                    <h:selectOneMenu id="idInscription" value="#{versionCalculController.selected.idInscription}" title="#{bundle.CreateVersionCalculTitle_idInscription}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_idInscription}">
+                        <f:selectItems value="#{inscriptionController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_idProgramme}" for="idProgramme" />
+                    <h:selectOneMenu id="idProgramme" value="#{versionCalculController.selected.idProgramme}" title="#{bundle.CreateVersionCalculTitle_idProgramme}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_idProgramme}">
+                        <f:selectItems value="#{programmeAcademiqueController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_idSemestre}" for="idSemestre" />
+                    <h:selectOneMenu id="idSemestre" value="#{versionCalculController.selected.idSemestre}" title="#{bundle.CreateVersionCalculTitle_idSemestre}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_idSemestre}">
+                        <f:selectItems value="#{semestreController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_idUtilisateur}" for="idUtilisateur" />
+                    <h:selectOneMenu id="idUtilisateur" value="#{versionCalculController.selected.idUtilisateur}" title="#{bundle.CreateVersionCalculTitle_idUtilisateur}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_idUtilisateur}">
+                        <f:selectItems value="#{utilisateurController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_motif}" for="motif" />
+                    <h:inputText id="motif" value="#{versionCalculController.selected.motif}" title="#{bundle.CreateVersionCalculTitle_motif}" />
+                    <h:outputLabel value="#{bundle.CreateVersionCalculLabel_statut}" for="statut" />
+                    <h:inputText id="statut" value="#{versionCalculController.selected.statut}" title="#{bundle.CreateVersionCalculTitle_statut}" required="true" requiredMessage="#{bundle.CreateVersionCalculRequiredMessage_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{versionCalculController.create}" value="#{bundle.CreateVersionCalculSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{versionCalculController.prepareList}" value="#{bundle.CreateVersionCalculShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateVersionCalculIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

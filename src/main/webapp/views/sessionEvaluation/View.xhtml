@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewSessionEvaluationTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewSessionEvaluationLabel_idSession}"/>
+                    <h:outputText value="#{sessionEvaluationController.selected.idSession}" title="#{bundle.ViewSessionEvaluationTitle_idSession}"/>
+                    <h:outputText value="#{bundle.ViewSessionEvaluationLabel_typeSession}"/>
+                    <h:outputText value="#{sessionEvaluationController.selected.typeSession}" title="#{bundle.ViewSessionEvaluationTitle_typeSession}"/>
+                    <h:outputText value="#{bundle.ViewSessionEvaluationLabel_dateDebut}"/>
+                    <h:outputText value="#{sessionEvaluationController.selected.dateDebut}" title="#{bundle.ViewSessionEvaluationTitle_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewSessionEvaluationLabel_dateFin}"/>
+                    <h:outputText value="#{sessionEvaluationController.selected.dateFin}" title="#{bundle.ViewSessionEvaluationTitle_dateFin}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewSessionEvaluationLabel_idEtablissement}"/>
+                    <h:outputText value="#{sessionEvaluationController.selected.idEtablissement}" title="#{bundle.ViewSessionEvaluationTitle_idEtablissement}"/>
+                    <h:outputText value="#{bundle.ViewSessionEvaluationLabel_libelle}"/>
+                    <h:outputText value="#{sessionEvaluationController.selected.libelle}" title="#{bundle.ViewSessionEvaluationTitle_libelle}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{sessionEvaluationController.destroyAndView}" value="#{bundle.ViewSessionEvaluationDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewSessionEvaluationEditLink}"/>
+                <br />
+                <h:commandLink action="#{sessionEvaluationController.prepareCreate}" value="#{bundle.ViewSessionEvaluationCreateLink}" />
+                <br />
+                <h:commandLink action="#{sessionEvaluationController.prepareList}" value="#{bundle.ViewSessionEvaluationShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewSessionEvaluationIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

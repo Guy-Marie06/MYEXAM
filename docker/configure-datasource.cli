@@ -1,0 +1,3 @@
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql.jdbc,driver-class-name=org.postgresql.Driver)
+
+/subsystem=datasources/data-source=MyExamDS:add(jndi-name="java:/jdbc/myexamDS",driver-name=postgresql,connection-url="jdbc:postgresql://\${env.DB_HOST}:\${env.DB_PORT:5432}/\${env.DB_NAME}",user-name="\${env.DB_USER}",password="\${env.DB_PASSWORD}",enabled=true,jta=true,use-ccm=true)

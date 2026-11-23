@@ -1,0 +1,167 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Espace Enseignant - MYEXAM</title>
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+          rel="stylesheet"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <!-- CSS -->
+    <h:outputStylesheet library="css" name="enseignant.css"/>
+    <h:outputStylesheet library="css" name="header.css"/>
+    <h:outputStylesheet library="css" name="footer.css"/>
+</h:head>
+
+<h:body>
+
+<div class="app-shell">
+    
+     <!-- Superposition mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Navigation latérale -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="#" class="brand" data-page="overview"
+               aria-label="MYEXAM, accueil enseignant">
+
+                <span class="brand-symbol">
+                    <i class="fa-solid fa-graduation-cap"/>
+                </span>
+
+                <span class="brand-text">
+                    <strong class="brand-name">MYEXAM</strong>
+                    <small class="brand-subtitle">PORTAIL ACADÉMIQUE</small>
+                </span>
+            </a>
+
+            <button type="button" class="icon-button sidebar-close"
+                    id="sidebarClose" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"/>
+            </button>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">MA</div>
+
+            <div class="sidebar-profile-info">
+                <strong id="sidebarTeacherName">Marc AHOUANSOU</strong>
+                <span>Enseignant</span>
+            </div>
+
+            <span class="online-indicator" title="Compte actif"></span>
+        </div>
+
+        <div class="nav-caption">ESPACE ENSEIGNANT</div>
+
+        <nav class="main-navigation" id="mainNavigation"
+             aria-label="Navigation principale">
+
+            <button type="button" class="nav-link active" data-page="overview">
+                <span class="nav-icon"><i class="fa-solid fa-house"/></span>
+                <span>Accueil</span>
+            </button>
+
+            <button type="button" class="nav-link" data-page="assignments">
+                <span class="nav-icon"><i class="fa-solid fa-book-open"/></span>
+                <span>Mes enseignements</span>
+            </button>
+
+            <button type="button" class="nav-link" data-page="evaluations">
+                <span class="nav-icon"><i class="fa-regular fa-calendar-days"/></span>
+                <span>Évaluations programmées</span>
+            </button>
+
+            <button type="button" class="nav-link" data-page="grades">
+                <span class="nav-icon"><i class="fa-solid fa-pen-to-square"/></span>
+                <span>Saisie des notes</span>
+            </button>
+
+            <div class="nav-caption nav-caption-secondary">MON COMPTE</div>
+
+            <button type="button" class="nav-link" data-page="profile">
+                <span class="nav-icon"><i class="fa-regular fa-user"/></span>
+                <span>Mon profil</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <span class="help-icon">
+                    <i class="fa-regular fa-lightbulb"/>
+                </span>
+                <div>
+                    <strong>Votre espace pédagogique</strong>
+                    <p>Consultez vos affectations et tenez vos notes à jour.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="footer-dot"></span>
+                <span>MYEXAM - Espace enseignant</span>
+            </div>
+            
+            <h:form id="logoutForm">
+                    <h:commandLink
+                        action="#{authentificationController.seDeconnecter}"
+                        styleClass="nav-link"
+                        style="color: #F0785D; margin-top: 20px;">
+                        
+                         <f:ajax disabled="true"/>
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+
+                    <span>Déconnexion</span>
+
+                    </h:commandLink>
+            </h:form>
+            
+        </div>
+    </aside>
+    
+    <!-- MAIN AREA -->
+    <div class="main-wrapper">
+
+        <ui:include src="/interfaces/components/header.xhtml"/>
+
+        <section class="page-content" id="pageContent">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <span>Chargement de l'espace enseignant...</span>
+            </div>
+        </section>
+       
+        <ui:include src="/interfaces/components/footer.xhtml"/>
+
+    </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+<!-- MODALS -->
+<div id="modalRoot"></div>
+
+<!-- JavaScript -->
+<h:outputScript library="js" name="enseignant.js" target="body"/>
+
+</h:body>
+</html>

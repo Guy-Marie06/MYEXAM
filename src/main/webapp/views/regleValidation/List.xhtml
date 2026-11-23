@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListRegleValidationTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListRegleValidationEmpty}" rendered="#{regleValidationController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{regleValidationController.items.rowCount > 0}">
+                    <h:outputText value="#{regleValidationController.pagination.pageFirstItem + 1}..#{regleValidationController.pagination.pageLastItem + 1}/#{regleValidationController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{regleValidationController.previous}" value="#{bundle.Previous} #{regleValidationController.pagination.pageSize}" rendered="#{regleValidationController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{regleValidationController.next}" value="#{bundle.Next} #{regleValidationController.pagination.pageSize}" rendered="#{regleValidationController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{regleValidationController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_idRegleValidation}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idRegleValidation}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_niveauApplication}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.niveauApplication}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_moyenneMinimale}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.moyenneMinimale}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_compensationAutorisee}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.compensationAutorisee}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_noteEliminatoire}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.noteEliminatoire}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_valeurNoteEliminatoire}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.valeurNoteEliminatoire}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_dateDebut}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateDebut}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_dateFin}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateFin}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_idEtablissement}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idEtablissement}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListRegleValidationTitle_idProgramme}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idProgramme}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{regleValidationController.prepareView}" value="#{bundle.ListRegleValidationViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{regleValidationController.prepareEdit}" value="#{bundle.ListRegleValidationEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{regleValidationController.destroy}" value="#{bundle.ListRegleValidationDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{regleValidationController.prepareCreate}" value="#{bundle.ListRegleValidationCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListRegleValidationIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateResultatMatiereTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateResultatMatiereLabel_idResultatMatiere}" for="idResultatMatiere" />
+                    <h:inputText id="idResultatMatiere" value="#{resultatMatiereController.selected.idResultatMatiere}" title="#{bundle.CreateResultatMatiereTitle_idResultatMatiere}" required="true" requiredMessage="#{bundle.CreateResultatMatiereRequiredMessage_idResultatMatiere}"/>
+                    <h:outputLabel value="#{bundle.CreateResultatMatiereLabel_moyenneFinale}" for="moyenneFinale" />
+                    <h:inputText id="moyenneFinale" value="#{resultatMatiereController.selected.moyenneFinale}" title="#{bundle.CreateResultatMatiereTitle_moyenneFinale}" required="true" requiredMessage="#{bundle.CreateResultatMatiereRequiredMessage_moyenneFinale}"/>
+                    <h:outputLabel value="#{bundle.CreateResultatMatiereLabel_statutValidation}" for="statutValidation" />
+                    <h:inputText id="statutValidation" value="#{resultatMatiereController.selected.statutValidation}" title="#{bundle.CreateResultatMatiereTitle_statutValidation}" required="true" requiredMessage="#{bundle.CreateResultatMatiereRequiredMessage_statutValidation}"/>
+                    <h:outputLabel value="#{bundle.CreateResultatMatiereLabel_idUeMatiere}" for="idUeMatiere" />
+                    <h:selectOneMenu id="idUeMatiere" value="#{resultatMatiereController.selected.idUeMatiere}" title="#{bundle.CreateResultatMatiereTitle_idUeMatiere}" required="true" requiredMessage="#{bundle.CreateResultatMatiereRequiredMessage_idUeMatiere}">
+                        <f:selectItems value="#{ueMatiereController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateResultatMatiereLabel_idVersionCalcul}" for="idVersionCalcul" />
+                    <h:selectOneMenu id="idVersionCalcul" value="#{resultatMatiereController.selected.idVersionCalcul}" title="#{bundle.CreateResultatMatiereTitle_idVersionCalcul}" required="true" requiredMessage="#{bundle.CreateResultatMatiereRequiredMessage_idVersionCalcul}">
+                        <f:selectItems value="#{versionCalculController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{resultatMatiereController.create}" value="#{bundle.CreateResultatMatiereSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{resultatMatiereController.prepareList}" value="#{bundle.CreateResultatMatiereShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateResultatMatiereIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

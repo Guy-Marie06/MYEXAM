@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewProgrammeUeTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewProgrammeUeLabel_idProgrammeUe}"/>
+                    <h:outputText value="#{programmeUeController.selected.idProgrammeUe}" title="#{bundle.ViewProgrammeUeTitle_idProgrammeUe}"/>
+                    <h:outputText value="#{bundle.ViewProgrammeUeLabel_idProgramme}"/>
+                    <h:outputText value="#{programmeUeController.selected.idProgramme}" title="#{bundle.ViewProgrammeUeTitle_idProgramme}"/>
+                    <h:outputText value="#{bundle.ViewProgrammeUeLabel_idSemestre}"/>
+                    <h:outputText value="#{programmeUeController.selected.idSemestre}" title="#{bundle.ViewProgrammeUeTitle_idSemestre}"/>
+                    <h:outputText value="#{bundle.ViewProgrammeUeLabel_idUe}"/>
+                    <h:outputText value="#{programmeUeController.selected.idUe}" title="#{bundle.ViewProgrammeUeTitle_idUe}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{programmeUeController.destroyAndView}" value="#{bundle.ViewProgrammeUeDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewProgrammeUeEditLink}"/>
+                <br />
+                <h:commandLink action="#{programmeUeController.prepareCreate}" value="#{bundle.ViewProgrammeUeCreateLink}" />
+                <br />
+                <h:commandLink action="#{programmeUeController.prepareList}" value="#{bundle.ViewProgrammeUeShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewProgrammeUeIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

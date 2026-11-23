@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewEtablissementTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewEtablissementLabel_idEtablissement}"/>
+                    <h:outputText value="#{etablissementController.selected.idEtablissement}" title="#{bundle.ViewEtablissementTitle_idEtablissement}"/>
+                    <h:outputText value="#{bundle.ViewEtablissementLabel_nom}"/>
+                    <h:outputText value="#{etablissementController.selected.nom}" title="#{bundle.ViewEtablissementTitle_nom}"/>
+                    <h:outputText value="#{bundle.ViewEtablissementLabel_sigle}"/>
+                    <h:outputText value="#{etablissementController.selected.sigle}" title="#{bundle.ViewEtablissementTitle_sigle}"/>
+                    <h:outputText value="#{bundle.ViewEtablissementLabel_adresse}"/>
+                    <h:outputText value="#{etablissementController.selected.adresse}" title="#{bundle.ViewEtablissementTitle_adresse}"/>
+                    <h:outputText value="#{bundle.ViewEtablissementLabel_email}"/>
+                    <h:outputText value="#{etablissementController.selected.email}" title="#{bundle.ViewEtablissementTitle_email}"/>
+                    <h:outputText value="#{bundle.ViewEtablissementLabel_telephone}"/>
+                    <h:outputText value="#{etablissementController.selected.telephone}" title="#{bundle.ViewEtablissementTitle_telephone}"/>
+                    <h:outputText value="#{bundle.ViewEtablissementLabel_statut}"/>
+                    <h:outputText value="#{etablissementController.selected.statut}" title="#{bundle.ViewEtablissementTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{etablissementController.destroyAndView}" value="#{bundle.ViewEtablissementDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewEtablissementEditLink}"/>
+                <br />
+                <h:commandLink action="#{etablissementController.prepareCreate}" value="#{bundle.ViewEtablissementCreateLink}" />
+                <br />
+                <h:commandLink action="#{etablissementController.prepareList}" value="#{bundle.ViewEtablissementShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewEtablissementIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

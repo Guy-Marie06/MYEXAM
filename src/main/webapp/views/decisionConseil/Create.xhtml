@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateDecisionConseilTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateDecisionConseilLabel_idDecision}" for="idDecision" />
+                    <h:inputText id="idDecision" value="#{decisionConseilController.selected.idDecision}" title="#{bundle.CreateDecisionConseilTitle_idDecision}" required="true" requiredMessage="#{bundle.CreateDecisionConseilRequiredMessage_idDecision}"/>
+                    <h:outputLabel value="#{bundle.CreateDecisionConseilLabel_dateDecision}" for="dateDecision" />
+                    <h:inputText id="dateDecision" value="#{decisionConseilController.selected.dateDecision}" title="#{bundle.CreateDecisionConseilTitle_dateDecision}" required="true" requiredMessage="#{bundle.CreateDecisionConseilRequiredMessage_dateDecision}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateDecisionConseilLabel_idConseil}" for="idConseil" />
+                    <h:selectOneMenu id="idConseil" value="#{decisionConseilController.selected.idConseil}" title="#{bundle.CreateDecisionConseilTitle_idConseil}" required="true" requiredMessage="#{bundle.CreateDecisionConseilRequiredMessage_idConseil}">
+                        <f:selectItems value="#{conseilController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateDecisionConseilLabel_idInscription}" for="idInscription" />
+                    <h:selectOneMenu id="idInscription" value="#{decisionConseilController.selected.idInscription}" title="#{bundle.CreateDecisionConseilTitle_idInscription}" required="true" requiredMessage="#{bundle.CreateDecisionConseilRequiredMessage_idInscription}">
+                        <f:selectItems value="#{inscriptionController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateDecisionConseilLabel_decision}" for="decision" />
+                    <h:inputText id="decision" value="#{decisionConseilController.selected.decision}" title="#{bundle.CreateDecisionConseilTitle_decision}" required="true" requiredMessage="#{bundle.CreateDecisionConseilRequiredMessage_decision}"/>
+                    <h:outputLabel value="#{bundle.CreateDecisionConseilLabel_observation}" for="observation" />
+                    <h:inputText id="observation" value="#{decisionConseilController.selected.observation}" title="#{bundle.CreateDecisionConseilTitle_observation}" />
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{decisionConseilController.create}" value="#{bundle.CreateDecisionConseilSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{decisionConseilController.prepareList}" value="#{bundle.CreateDecisionConseilShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateDecisionConseilIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

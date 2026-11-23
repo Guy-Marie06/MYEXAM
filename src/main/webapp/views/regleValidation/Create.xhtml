@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateRegleValidationTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_idRegleValidation}" for="idRegleValidation" />
+                    <h:inputText id="idRegleValidation" value="#{regleValidationController.selected.idRegleValidation}" title="#{bundle.CreateRegleValidationTitle_idRegleValidation}" required="true" requiredMessage="#{bundle.CreateRegleValidationRequiredMessage_idRegleValidation}"/>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_niveauApplication}" for="niveauApplication" />
+                    <h:inputText id="niveauApplication" value="#{regleValidationController.selected.niveauApplication}" title="#{bundle.CreateRegleValidationTitle_niveauApplication}" required="true" requiredMessage="#{bundle.CreateRegleValidationRequiredMessage_niveauApplication}"/>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_moyenneMinimale}" for="moyenneMinimale" />
+                    <h:inputText id="moyenneMinimale" value="#{regleValidationController.selected.moyenneMinimale}" title="#{bundle.CreateRegleValidationTitle_moyenneMinimale}" required="true" requiredMessage="#{bundle.CreateRegleValidationRequiredMessage_moyenneMinimale}"/>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_compensationAutorisee}" for="compensationAutorisee" />
+                    <h:inputText id="compensationAutorisee" value="#{regleValidationController.selected.compensationAutorisee}" title="#{bundle.CreateRegleValidationTitle_compensationAutorisee}" required="true" requiredMessage="#{bundle.CreateRegleValidationRequiredMessage_compensationAutorisee}"/>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_noteEliminatoire}" for="noteEliminatoire" />
+                    <h:inputText id="noteEliminatoire" value="#{regleValidationController.selected.noteEliminatoire}" title="#{bundle.CreateRegleValidationTitle_noteEliminatoire}" required="true" requiredMessage="#{bundle.CreateRegleValidationRequiredMessage_noteEliminatoire}"/>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_valeurNoteEliminatoire}" for="valeurNoteEliminatoire" />
+                    <h:inputText id="valeurNoteEliminatoire" value="#{regleValidationController.selected.valeurNoteEliminatoire}" title="#{bundle.CreateRegleValidationTitle_valeurNoteEliminatoire}" />
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_dateDebut}" for="dateDebut" />
+                    <h:inputText id="dateDebut" value="#{regleValidationController.selected.dateDebut}" title="#{bundle.CreateRegleValidationTitle_dateDebut}" required="true" requiredMessage="#{bundle.CreateRegleValidationRequiredMessage_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_dateFin}" for="dateFin" />
+                    <h:inputText id="dateFin" value="#{regleValidationController.selected.dateFin}" title="#{bundle.CreateRegleValidationTitle_dateFin}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_idEtablissement}" for="idEtablissement" />
+                    <h:selectOneMenu id="idEtablissement" value="#{regleValidationController.selected.idEtablissement}" title="#{bundle.CreateRegleValidationTitle_idEtablissement}" required="true" requiredMessage="#{bundle.CreateRegleValidationRequiredMessage_idEtablissement}">
+                        <f:selectItems value="#{etablissementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateRegleValidationLabel_idProgramme}" for="idProgramme" />
+                    <h:selectOneMenu id="idProgramme" value="#{regleValidationController.selected.idProgramme}" title="#{bundle.CreateRegleValidationTitle_idProgramme}" >
+                        <f:selectItems value="#{programmeAcademiqueController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{regleValidationController.create}" value="#{bundle.CreateRegleValidationSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{regleValidationController.prepareList}" value="#{bundle.CreateRegleValidationShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateRegleValidationIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

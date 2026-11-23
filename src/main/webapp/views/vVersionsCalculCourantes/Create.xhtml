@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateVVersionsCalculCourantesTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_idVersionCalcul}" for="idVersionCalcul" />
+                    <h:inputText id="idVersionCalcul" value="#{vVersionsCalculCourantesController.selected.idVersionCalcul}" title="#{bundle.CreateVVersionsCalculCourantesTitle_idVersionCalcul}" required="true" requiredMessage="#{bundle.CreateVVersionsCalculCourantesRequiredMessage_idVersionCalcul}"/>
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_numeroVersion}" for="numeroVersion" />
+                    <h:inputText id="numeroVersion" value="#{vVersionsCalculCourantesController.selected.numeroVersion}" title="#{bundle.CreateVVersionsCalculCourantesTitle_numeroVersion}" />
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_dateCalcul}" for="dateCalcul" />
+                    <h:inputText id="dateCalcul" value="#{vVersionsCalculCourantesController.selected.dateCalcul}" title="#{bundle.CreateVVersionsCalculCourantesTitle_dateCalcul}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_idInscription}" for="idInscription" />
+                    <h:inputText id="idInscription" value="#{vVersionsCalculCourantesController.selected.idInscription}" title="#{bundle.CreateVVersionsCalculCourantesTitle_idInscription}" />
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_idProgramme}" for="idProgramme" />
+                    <h:inputText id="idProgramme" value="#{vVersionsCalculCourantesController.selected.idProgramme}" title="#{bundle.CreateVVersionsCalculCourantesTitle_idProgramme}" />
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_idSemestre}" for="idSemestre" />
+                    <h:inputText id="idSemestre" value="#{vVersionsCalculCourantesController.selected.idSemestre}" title="#{bundle.CreateVVersionsCalculCourantesTitle_idSemestre}" />
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_idUtilisateur}" for="idUtilisateur" />
+                    <h:inputText id="idUtilisateur" value="#{vVersionsCalculCourantesController.selected.idUtilisateur}" title="#{bundle.CreateVVersionsCalculCourantesTitle_idUtilisateur}" />
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_motif}" for="motif" />
+                    <h:inputText id="motif" value="#{vVersionsCalculCourantesController.selected.motif}" title="#{bundle.CreateVVersionsCalculCourantesTitle_motif}" />
+                    <h:outputLabel value="#{bundle.CreateVVersionsCalculCourantesLabel_statut}" for="statut" />
+                    <h:inputText id="statut" value="#{vVersionsCalculCourantesController.selected.statut}" title="#{bundle.CreateVVersionsCalculCourantesTitle_statut}" />
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{vVersionsCalculCourantesController.create}" value="#{bundle.CreateVVersionsCalculCourantesSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{vVersionsCalculCourantesController.prepareList}" value="#{bundle.CreateVVersionsCalculCourantesShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateVVersionsCalculCourantesIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

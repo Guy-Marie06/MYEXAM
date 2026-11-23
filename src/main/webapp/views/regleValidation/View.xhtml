@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewRegleValidationTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_idRegleValidation}"/>
+                    <h:outputText value="#{regleValidationController.selected.idRegleValidation}" title="#{bundle.ViewRegleValidationTitle_idRegleValidation}"/>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_niveauApplication}"/>
+                    <h:outputText value="#{regleValidationController.selected.niveauApplication}" title="#{bundle.ViewRegleValidationTitle_niveauApplication}"/>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_moyenneMinimale}"/>
+                    <h:outputText value="#{regleValidationController.selected.moyenneMinimale}" title="#{bundle.ViewRegleValidationTitle_moyenneMinimale}"/>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_compensationAutorisee}"/>
+                    <h:outputText value="#{regleValidationController.selected.compensationAutorisee}" title="#{bundle.ViewRegleValidationTitle_compensationAutorisee}"/>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_noteEliminatoire}"/>
+                    <h:outputText value="#{regleValidationController.selected.noteEliminatoire}" title="#{bundle.ViewRegleValidationTitle_noteEliminatoire}"/>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_valeurNoteEliminatoire}"/>
+                    <h:outputText value="#{regleValidationController.selected.valeurNoteEliminatoire}" title="#{bundle.ViewRegleValidationTitle_valeurNoteEliminatoire}"/>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_dateDebut}"/>
+                    <h:outputText value="#{regleValidationController.selected.dateDebut}" title="#{bundle.ViewRegleValidationTitle_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_dateFin}"/>
+                    <h:outputText value="#{regleValidationController.selected.dateFin}" title="#{bundle.ViewRegleValidationTitle_dateFin}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_idEtablissement}"/>
+                    <h:outputText value="#{regleValidationController.selected.idEtablissement}" title="#{bundle.ViewRegleValidationTitle_idEtablissement}"/>
+                    <h:outputText value="#{bundle.ViewRegleValidationLabel_idProgramme}"/>
+                    <h:outputText value="#{regleValidationController.selected.idProgramme}" title="#{bundle.ViewRegleValidationTitle_idProgramme}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{regleValidationController.destroyAndView}" value="#{bundle.ViewRegleValidationDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewRegleValidationEditLink}"/>
+                <br />
+                <h:commandLink action="#{regleValidationController.prepareCreate}" value="#{bundle.ViewRegleValidationCreateLink}" />
+                <br />
+                <h:commandLink action="#{regleValidationController.prepareList}" value="#{bundle.ViewRegleValidationShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewRegleValidationIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

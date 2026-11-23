@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditResultatSemestreTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditResultatSemestreLabel_idResultatSemestre}" for="idResultatSemestre" />
+                    <h:inputText id="idResultatSemestre" value="#{resultatSemestreController.selected.idResultatSemestre}" title="#{bundle.EditResultatSemestreTitle_idResultatSemestre}" required="true" requiredMessage="#{bundle.EditResultatSemestreRequiredMessage_idResultatSemestre}"/>
+                    <h:outputLabel value="#{bundle.EditResultatSemestreLabel_creditsTotaux}" for="creditsTotaux" />
+                    <h:inputText id="creditsTotaux" value="#{resultatSemestreController.selected.creditsTotaux}" title="#{bundle.EditResultatSemestreTitle_creditsTotaux}" required="true" requiredMessage="#{bundle.EditResultatSemestreRequiredMessage_creditsTotaux}"/>
+                    <h:outputLabel value="#{bundle.EditResultatSemestreLabel_creditsAcquis}" for="creditsAcquis" />
+                    <h:inputText id="creditsAcquis" value="#{resultatSemestreController.selected.creditsAcquis}" title="#{bundle.EditResultatSemestreTitle_creditsAcquis}" required="true" requiredMessage="#{bundle.EditResultatSemestreRequiredMessage_creditsAcquis}"/>
+                    <h:outputLabel value="#{bundle.EditResultatSemestreLabel_statutValidation}" for="statutValidation" />
+                    <h:inputText id="statutValidation" value="#{resultatSemestreController.selected.statutValidation}" title="#{bundle.EditResultatSemestreTitle_statutValidation}" required="true" requiredMessage="#{bundle.EditResultatSemestreRequiredMessage_statutValidation}"/>
+                    <h:outputLabel value="#{bundle.EditResultatSemestreLabel_idSemestre}" for="idSemestre" />
+                    <h:selectOneMenu id="idSemestre" value="#{resultatSemestreController.selected.idSemestre}" title="#{bundle.EditResultatSemestreTitle_idSemestre}" required="true" requiredMessage="#{bundle.EditResultatSemestreRequiredMessage_idSemestre}">
+                        <f:selectItems value="#{semestreController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditResultatSemestreLabel_idVersionCalcul}" for="idVersionCalcul" />
+                    <h:selectOneMenu id="idVersionCalcul" value="#{resultatSemestreController.selected.idVersionCalcul}" title="#{bundle.EditResultatSemestreTitle_idVersionCalcul}" required="true" requiredMessage="#{bundle.EditResultatSemestreRequiredMessage_idVersionCalcul}">
+                        <f:selectItems value="#{versionCalculController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditResultatSemestreLabel_moyenne}" for="moyenne" />
+                    <h:inputText id="moyenne" value="#{resultatSemestreController.selected.moyenne}" title="#{bundle.EditResultatSemestreTitle_moyenne}" required="true" requiredMessage="#{bundle.EditResultatSemestreRequiredMessage_moyenne}"/>
+                </h:panelGrid>
+                <h:commandLink action="#{resultatSemestreController.update}" value="#{bundle.EditResultatSemestreSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditResultatSemestreViewLink}"/>
+                <br />
+                <h:commandLink action="#{resultatSemestreController.prepareList}" value="#{bundle.EditResultatSemestreShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditResultatSemestreIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

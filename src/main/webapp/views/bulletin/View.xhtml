@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewBulletinTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewBulletinLabel_idBulletin}"/>
+                    <h:outputText value="#{bulletinController.selected.idBulletin}" title="#{bundle.ViewBulletinTitle_idBulletin}"/>
+                    <h:outputText value="#{bundle.ViewBulletinLabel_dateGeneration}"/>
+                    <h:outputText value="#{bulletinController.selected.dateGeneration}" title="#{bundle.ViewBulletinTitle_dateGeneration}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewBulletinLabel_cheminFichier}"/>
+                    <h:outputText value="#{bulletinController.selected.cheminFichier}" title="#{bundle.ViewBulletinTitle_cheminFichier}"/>
+                    <h:outputText value="#{bundle.ViewBulletinLabel_idInscription}"/>
+                    <h:outputText value="#{bulletinController.selected.idInscription}" title="#{bundle.ViewBulletinTitle_idInscription}"/>
+                    <h:outputText value="#{bundle.ViewBulletinLabel_idSemestre}"/>
+                    <h:outputText value="#{bulletinController.selected.idSemestre}" title="#{bundle.ViewBulletinTitle_idSemestre}"/>
+                    <h:outputText value="#{bundle.ViewBulletinLabel_idVersionCalcul}"/>
+                    <h:outputText value="#{bulletinController.selected.idVersionCalcul}" title="#{bundle.ViewBulletinTitle_idVersionCalcul}"/>
+                    <h:outputText value="#{bundle.ViewBulletinLabel_version}"/>
+                    <h:outputText value="#{bulletinController.selected.version}" title="#{bundle.ViewBulletinTitle_version}"/>
+                    <h:outputText value="#{bundle.ViewBulletinLabel_statut}"/>
+                    <h:outputText value="#{bulletinController.selected.statut}" title="#{bundle.ViewBulletinTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{bulletinController.destroyAndView}" value="#{bundle.ViewBulletinDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewBulletinEditLink}"/>
+                <br />
+                <h:commandLink action="#{bulletinController.prepareCreate}" value="#{bundle.ViewBulletinCreateLink}" />
+                <br />
+                <h:commandLink action="#{bulletinController.prepareList}" value="#{bundle.ViewBulletinShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewBulletinIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditProgrammeAcademiqueTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditProgrammeAcademiqueLabel_idProgramme}" for="idProgramme" />
+                    <h:inputText id="idProgramme" value="#{programmeAcademiqueController.selected.idProgramme}" title="#{bundle.EditProgrammeAcademiqueTitle_idProgramme}" required="true" requiredMessage="#{bundle.EditProgrammeAcademiqueRequiredMessage_idProgramme}"/>
+                    <h:outputLabel value="#{bundle.EditProgrammeAcademiqueLabel_dateCreation}" for="dateCreation" />
+                    <h:inputText id="dateCreation" value="#{programmeAcademiqueController.selected.dateCreation}" title="#{bundle.EditProgrammeAcademiqueTitle_dateCreation}" required="true" requiredMessage="#{bundle.EditProgrammeAcademiqueRequiredMessage_dateCreation}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.EditProgrammeAcademiqueLabel_idAnnee}" for="idAnnee" />
+                    <h:selectOneMenu id="idAnnee" value="#{programmeAcademiqueController.selected.idAnnee}" title="#{bundle.EditProgrammeAcademiqueTitle_idAnnee}" required="true" requiredMessage="#{bundle.EditProgrammeAcademiqueRequiredMessage_idAnnee}">
+                        <f:selectItems value="#{anneeAcademiqueController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditProgrammeAcademiqueLabel_idClasse}" for="idClasse" />
+                    <h:selectOneMenu id="idClasse" value="#{programmeAcademiqueController.selected.idClasse}" title="#{bundle.EditProgrammeAcademiqueTitle_idClasse}" required="true" requiredMessage="#{bundle.EditProgrammeAcademiqueRequiredMessage_idClasse}">
+                        <f:selectItems value="#{classeController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditProgrammeAcademiqueLabel_version}" for="version" />
+                    <h:inputText id="version" value="#{programmeAcademiqueController.selected.version}" title="#{bundle.EditProgrammeAcademiqueTitle_version}" required="true" requiredMessage="#{bundle.EditProgrammeAcademiqueRequiredMessage_version}"/>
+                    <h:outputLabel value="#{bundle.EditProgrammeAcademiqueLabel_statut}" for="statut" />
+                    <h:inputText id="statut" value="#{programmeAcademiqueController.selected.statut}" title="#{bundle.EditProgrammeAcademiqueTitle_statut}" required="true" requiredMessage="#{bundle.EditProgrammeAcademiqueRequiredMessage_statut}"/>
+                </h:panelGrid>
+                <h:commandLink action="#{programmeAcademiqueController.update}" value="#{bundle.EditProgrammeAcademiqueSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditProgrammeAcademiqueViewLink}"/>
+                <br />
+                <h:commandLink action="#{programmeAcademiqueController.prepareList}" value="#{bundle.EditProgrammeAcademiqueShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditProgrammeAcademiqueIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

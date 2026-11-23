@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewDetailResultatMatiereTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewDetailResultatMatiereLabel_idDetail}"/>
+                    <h:outputText value="#{detailResultatMatiereController.selected.idDetail}" title="#{bundle.ViewDetailResultatMatiereTitle_idDetail}"/>
+                    <h:outputText value="#{bundle.ViewDetailResultatMatiereLabel_ponderationAppliquee}"/>
+                    <h:outputText value="#{detailResultatMatiereController.selected.ponderationAppliquee}" title="#{bundle.ViewDetailResultatMatiereTitle_ponderationAppliquee}"/>
+                    <h:outputText value="#{bundle.ViewDetailResultatMatiereLabel_idNote}"/>
+                    <h:outputText value="#{detailResultatMatiereController.selected.idNote}" title="#{bundle.ViewDetailResultatMatiereTitle_idNote}"/>
+                    <h:outputText value="#{bundle.ViewDetailResultatMatiereLabel_idResultatMatiere}"/>
+                    <h:outputText value="#{detailResultatMatiereController.selected.idResultatMatiere}" title="#{bundle.ViewDetailResultatMatiereTitle_idResultatMatiere}"/>
+                    <h:outputText value="#{bundle.ViewDetailResultatMatiereLabel_composante}"/>
+                    <h:outputText value="#{detailResultatMatiereController.selected.composante}" title="#{bundle.ViewDetailResultatMatiereTitle_composante}"/>
+                    <h:outputText value="#{bundle.ViewDetailResultatMatiereLabel_contribution}"/>
+                    <h:outputText value="#{detailResultatMatiereController.selected.contribution}" title="#{bundle.ViewDetailResultatMatiereTitle_contribution}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{detailResultatMatiereController.destroyAndView}" value="#{bundle.ViewDetailResultatMatiereDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewDetailResultatMatiereEditLink}"/>
+                <br />
+                <h:commandLink action="#{detailResultatMatiereController.prepareCreate}" value="#{bundle.ViewDetailResultatMatiereCreateLink}" />
+                <br />
+                <h:commandLink action="#{detailResultatMatiereController.prepareList}" value="#{bundle.ViewDetailResultatMatiereShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewDetailResultatMatiereIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,216 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Espace Responsable pédagogique - MYEXAM</title>
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+          rel="stylesheet"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <!-- CSS -->
+    <h:outputStylesheet library="css" name="responsable.css"/>
+    <h:outputStylesheet library="css" name="header.css"/>
+    <h:outputStylesheet library="css" name="footer.css"/>
+    
+    
+</h:head>
+
+<h:body>
+
+<div class="app-shell">
+
+    <!-- Superposition mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">
+                <span class="brand-symbol">
+                    <i class="fa-solid fa-graduation-cap"/>
+                </span>
+            </div>
+
+            <div class="brand-text">
+                <span class="brand-name">MYEXAM</span>
+                <span class="brand-caption">ACADEMIC MANAGEMENT</span>
+            </div>
+
+            <button type="button" class="sidebar-close"
+                    id="sidebarClose" aria-label="Fermer">
+                <i class="fa-solid fa-xmark"/>
+            </button>
+        </div>
+
+        <div class="sidebar-label">ESPACE RESPONSABLE</div>
+
+        <nav class="navigation" id="mainNavigation">
+
+            <a href="#" class="nav-link active" data-page="overview">
+                <i class="fa-solid fa-house"></i>
+                <span>Accueil</span>
+            </a>
+
+            <div class="nav-section-separator"></div>
+            <div class="sidebar-label">SUIVI PÉDAGOGIQUE</div>
+
+            <a href="#" class="nav-link" data-page="teachers">
+                <i class="fa-solid fa-chalkboard-user"/>
+                <span>Enseignants</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="assignments">
+                <i class="fa-solid fa-user-check"/>
+                <span>Affectations</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="programs">
+                <i class="fa-solid fa-book-open"/>
+                <span>Programmes pédagogiques</span>
+            </a>
+
+            <div class="nav-section-separator"></div>
+            <div class="sidebar-label">ÉVALUATIONS</div>
+
+            <a href="#" class="nav-link" data-page="sessions">
+                <i class="fa-solid fa-calendar-days"/>
+                <span>Sessions</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="evaluations">
+                <i class="fa-solid fa-pen-to-square"/>
+                <span>Évaluations</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="results">
+                <i class="fa-solid fa-square-poll-vertical"/>
+                <span>Notes et résultats</span>
+            </a>
+
+            <div class="nav-section-separator"></div>
+            <div class="sidebar-label">DÉLIBÉRATIONS</div>
+
+            <a href="#" class="nav-link" data-page="councils">
+                <i class="fa-solid fa-users-rectangle"/>
+                <span>Conseils et décisions</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="bulletins">
+                <i class="fa-solid fa-file-pdf"/>
+                <span>Bulletins</span>
+            </a>
+
+            <div class="nav-section-separator"></div>
+
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="fa-solid fa-gear"/>
+                <span>Paramètres du compte</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="fa-regular fa-circle-question"/>
+                </div>
+
+                <div>
+                    <strong>Besoin d'aide ?</strong>
+                    <span>Guide de l'espace pédagogique</span>
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square help-arrow"/>
+            </div>
+
+            <div class="profile-card">
+                <div class="avatar avatar-dark">RP</div>
+
+                <div class="profile-info">
+                    <strong>Responsable pédagogique</strong>
+                    <span>Gestion pédagogique</span>
+                </div>
+                
+            </div>
+            
+        
+            <h:form id="logoutForm">
+                    <h:commandLink
+                        action="#{authentificationController.seDeconnecter}"
+                        styleClass="nav-link"
+                        style="color: #F0785D; margin-top: 20px;">
+                        
+                        <f:ajax disabled="true"/>
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+
+                    <span>Déconnexion</span>
+
+                    </h:commandLink>
+            </h:form>
+                 
+        </div>
+    </aside>
+    
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <ui:include src="/interfaces/components/header.xhtml"/>
+
+        <section class="page-content" id="pageContent">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <span>Chargement de l'espace responsable...</span>
+            </div>
+        </section>
+        
+        <ui:include src="/interfaces/components/footer.xhtml"/>
+
+    </div>
+</div>
+
+<!-- FORMULAIRE JSF DE CALCUL : pilote par le panneau Notes et résultats -->
+<h:form id="calculForm" style="display:none">
+    <h:inputHidden id="idInscription" value="#{calculAcademiqueController.idInscription}"/>
+    <h:inputHidden id="idSemestre" value="#{calculAcademiqueController.idSemestre}"/>
+    <h:inputHidden id="motif" value="#{calculAcademiqueController.motif}"/>
+    <h:outputText id="inscriptionsJson" value="#{calculAcademiqueController.inscriptionsJson}"/>
+    <h:outputText id="semestresJson" value="#{calculAcademiqueController.semestresJson}"/>
+    <h:outputText id="operationResult" value="#{calculAcademiqueController.operationResult}"/>
+    <h:outputText id="idVersionCalculee" value="#{calculAcademiqueController.idVersionCalculee}"/>
+    <h:outputText id="historiqueJson" value="#{consultationAcademiqueController.historiqueJson}"/>
+    <h:outputText id="bulletinsJson" value="#{consultationAcademiqueController.bulletinsJson}"/>
+    <h:outputText id="bulletinEndpoint" value="#{facesContext.externalContext.requestContextPath}/bulletins"/>
+    <h:outputText id="bulletinCsrfToken" value="#{consultationAcademiqueController.csrfToken}"/>
+    <h:commandButton id="lancerCalcul" action="#{calculAcademiqueController.calculer}" value="Calculer">
+        <f:ajax execute="@form" render="operationResult idVersionCalculee historiqueJson bulletinsJson" onevent="traiterRetourCalcul"/>
+    </h:commandButton>
+</h:form>
+
+<!-- TOASTS -->
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+<!-- MODALS -->
+<div id="modalRoot"></div>
+
+<!-- JavaScript -->
+<h:outputScript library="js" name="responsable.js" target="body"/>
+
+</h:body>
+</html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateClasseTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateClasseLabel_idClasse}" for="idClasse" />
+                    <h:inputText id="idClasse" value="#{classeController.selected.idClasse}" title="#{bundle.CreateClasseTitle_idClasse}" required="true" requiredMessage="#{bundle.CreateClasseRequiredMessage_idClasse}"/>
+                    <h:outputLabel value="#{bundle.CreateClasseLabel_idFiliere}" for="idFiliere" />
+                    <h:selectOneMenu id="idFiliere" value="#{classeController.selected.idFiliere}" title="#{bundle.CreateClasseTitle_idFiliere}" required="true" requiredMessage="#{bundle.CreateClasseRequiredMessage_idFiliere}">
+                        <f:selectItems value="#{filiereController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateClasseLabel_idNiveau}" for="idNiveau" />
+                    <h:selectOneMenu id="idNiveau" value="#{classeController.selected.idNiveau}" title="#{bundle.CreateClasseTitle_idNiveau}" required="true" requiredMessage="#{bundle.CreateClasseRequiredMessage_idNiveau}">
+                        <f:selectItems value="#{niveauController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateClasseLabel_libelle}" for="libelle" />
+                    <h:inputText id="libelle" value="#{classeController.selected.libelle}" title="#{bundle.CreateClasseTitle_libelle}" required="true" requiredMessage="#{bundle.CreateClasseRequiredMessage_libelle}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{classeController.create}" value="#{bundle.CreateClasseSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{classeController.prepareList}" value="#{bundle.CreateClasseShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateClasseIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

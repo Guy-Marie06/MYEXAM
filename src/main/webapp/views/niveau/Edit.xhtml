@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditNiveauTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditNiveauLabel_idNiveau}" for="idNiveau" />
+                    <h:inputText id="idNiveau" value="#{niveauController.selected.idNiveau}" title="#{bundle.EditNiveauTitle_idNiveau}" required="true" requiredMessage="#{bundle.EditNiveauRequiredMessage_idNiveau}"/>
+                    <h:outputLabel value="#{bundle.EditNiveauLabel_idEtablissement}" for="idEtablissement" />
+                    <h:selectOneMenu id="idEtablissement" value="#{niveauController.selected.idEtablissement}" title="#{bundle.EditNiveauTitle_idEtablissement}" required="true" requiredMessage="#{bundle.EditNiveauRequiredMessage_idEtablissement}">
+                        <f:selectItems value="#{etablissementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditNiveauLabel_libelle}" for="libelle" />
+                    <h:inputText id="libelle" value="#{niveauController.selected.libelle}" title="#{bundle.EditNiveauTitle_libelle}" required="true" requiredMessage="#{bundle.EditNiveauRequiredMessage_libelle}"/>
+                    <h:outputLabel value="#{bundle.EditNiveauLabel_ordre}" for="ordre" />
+                    <h:inputText id="ordre" value="#{niveauController.selected.ordre}" title="#{bundle.EditNiveauTitle_ordre}" required="true" requiredMessage="#{bundle.EditNiveauRequiredMessage_ordre}"/>
+                </h:panelGrid>
+                <h:commandLink action="#{niveauController.update}" value="#{bundle.EditNiveauSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditNiveauViewLink}"/>
+                <br />
+                <h:commandLink action="#{niveauController.prepareList}" value="#{bundle.EditNiveauShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditNiveauIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

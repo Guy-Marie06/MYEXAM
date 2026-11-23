@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateUniteEnseignementTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateUniteEnseignementLabel_idUe}" for="idUe" />
+                    <h:inputText id="idUe" value="#{uniteEnseignementController.selected.idUe}" title="#{bundle.CreateUniteEnseignementTitle_idUe}" required="true" requiredMessage="#{bundle.CreateUniteEnseignementRequiredMessage_idUe}"/>
+                    <h:outputLabel value="#{bundle.CreateUniteEnseignementLabel_idEtablissement}" for="idEtablissement" />
+                    <h:selectOneMenu id="idEtablissement" value="#{uniteEnseignementController.selected.idEtablissement}" title="#{bundle.CreateUniteEnseignementTitle_idEtablissement}" required="true" requiredMessage="#{bundle.CreateUniteEnseignementRequiredMessage_idEtablissement}">
+                        <f:selectItems value="#{etablissementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateUniteEnseignementLabel_code}" for="code" />
+                    <h:inputText id="code" value="#{uniteEnseignementController.selected.code}" title="#{bundle.CreateUniteEnseignementTitle_code}" required="true" requiredMessage="#{bundle.CreateUniteEnseignementRequiredMessage_code}"/>
+                    <h:outputLabel value="#{bundle.CreateUniteEnseignementLabel_libelle}" for="libelle" />
+                    <h:inputText id="libelle" value="#{uniteEnseignementController.selected.libelle}" title="#{bundle.CreateUniteEnseignementTitle_libelle}" required="true" requiredMessage="#{bundle.CreateUniteEnseignementRequiredMessage_libelle}"/>
+                    <h:outputLabel value="#{bundle.CreateUniteEnseignementLabel_description}" for="description" />
+                    <h:inputText id="description" value="#{uniteEnseignementController.selected.description}" title="#{bundle.CreateUniteEnseignementTitle_description}" />
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{uniteEnseignementController.create}" value="#{bundle.CreateUniteEnseignementSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{uniteEnseignementController.prepareList}" value="#{bundle.CreateUniteEnseignementShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateUniteEnseignementIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

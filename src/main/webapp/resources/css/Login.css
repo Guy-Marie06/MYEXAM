@@ -1,0 +1,647 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 14 nov. 2026, 11:51:16
+    Author     : ADMIN
+*/
+:root {
+    --graphite: #191B24;
+    --graphite-soft: #242733;
+    --graphite-light: #303442;
+
+    --ivory: #F3F0E8;
+    --ivory-light: #FAF9F5;
+    --white: #FFFFFF;
+
+    --lime: #D5ED72;
+    --lime-dark: #B9D451;
+    --coral: #F0785D;
+    --coral-soft: #FFF0EB;
+
+    --text: #252733;
+    --text-soft: #686B77;
+    --text-muted: #9699A3;
+
+    --border: #E9E7E0;
+    --border-dark: rgba(255,255,255,.12);
+    --surface: #FFFFFF;
+    --canvas: #F4F2EC;
+
+    --success: #438A68;
+    --success-soft: #EAF5EF;
+    --warning: #BA8734;
+    --warning-soft: #FFF5DF;
+    --danger: #C45E51;
+    --danger-soft: #FCEDE9;
+
+    --radius-sm: 10px;
+    --radius-md: 15px;
+    --radius-lg: 20px;
+    --radius-xl: 25px;
+
+    --shadow-soft: 0 8px 25px rgba(25,27,36,.045);
+    --shadow-md: 0 10px 30px rgba(25,27,36,.07);
+    --shadow-lg: 0 20px 55px rgba(25,27,36,.13);
+
+    --transition: .25s ease;
+}
+
+/* =====================================================
+   RESET ET BASE
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =====================================================
+   CONTENEUR PRINCIPAL
+   ===================================================== */
+
+.login-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ivory-light);
+    overflow: hidden;
+}
+
+/* =====================================================
+   PANNEAU VISUEL GAUCHE
+   ===================================================== */
+
+.login-visual {
+    position: relative;
+    min-height: 100vh;
+    padding: 55px 65px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25,27,36,.78),
+            rgba(25,27,36,.91)
+        ),
+        url("./images/1.jpg") center / cover no-repeat,
+        var(--graphite);
+}
+
+/* Décoration graphique */
+
+.login-visual::before,
+.login-visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(213,237,114,.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-visual::before {
+    width: 520px;
+    height: 520px;
+    top: 12%;
+    right: -270px;
+}
+
+.login-visual::after {
+    width: 350px;
+    height: 350px;
+    top: 25%;
+    right: -180px;
+}
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(213,237,114,.13),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(240,120,93,.12),
+            transparent 32%
+        );
+    pointer-events: none;
+}
+
+.visual-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 570px;
+    margin: auto;
+    animation: slideUp .8s ease both;
+}
+
+/* =====================================================
+   IDENTITÉ ET LOGO
+   ===================================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 100px;
+}
+
+.brand i {
+    width: 49px;
+    height: 49px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 15px;
+    background: var(--lime);
+    color: var(--graphite);
+
+    font-size: 27px;
+}
+
+.brand span {
+    color: var(--white);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   TEXTE DE PRÉSENTATION
+   ===================================================== */
+
+.visual-text {
+    max-width: 520px;
+}
+
+.visual-text h1 {
+    max-width: 510px;
+    margin-bottom: 25px;
+
+    color: var(--white);
+    font-family: 'Poppins', serif;
+    font-size: clamp(44px, 4.2vw, 66px);
+    font-weight: 600;
+    line-height: 1.08;
+}
+
+.visual-text h1 span {
+    display: block;
+    color: var(--lime);
+    font-style: italic;
+}
+
+.visual-text p {
+    max-width: 440px;
+    color: rgba(255,255,255,.68);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   PIED DU PANNEAU VISUEL
+   ===================================================== */
+
+.visual-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 100px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border-dark);
+
+    color: rgba(255,255,255,.48);
+    font-size: 11px;
+}
+
+/* =====================================================
+   PANNEAU DE CONNEXION
+   ===================================================== */
+
+.login-form-section {
+    min-height: 100vh;
+    padding: 55px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(213,237,114,.12),
+            transparent 32%
+        ),
+        var(--ivory-light);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    animation: slideUp .7s ease both;
+}
+
+/* Logo visible uniquement sur mobile */
+
+.mobile-brand {
+    display: none;
+}
+
+/* =====================================================
+   EN-TÊTE DU FORMULAIRE
+   ===================================================== */
+
+.form-heading {
+    margin-bottom: 38px;
+}
+
+.form-heading h2 {
+    margin-bottom: 13px;
+
+    color: var(--graphite);
+    font-family: 'Inter', serif;
+    font-size: 49px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.form-heading p {
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   CHAMPS DU FORMULAIRE
+   ===================================================== */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--graphite);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper > i {
+    position: absolute;
+    left: 17px;
+    z-index: 1;
+
+    color: var(--text-muted);
+    font-size: 19px;
+
+    transition: var(--transition);
+}
+
+.form-input {
+    width: 100%;
+    height: 56px;
+
+    padding: 0 48px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    outline: none;
+
+    background: var(--white);
+    color: var(--graphite);
+
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.form-input::placeholder {
+    color: #B2B3B9;
+}
+
+.form-input:hover {
+    border-color: #D3D1C8;
+}
+
+.form-input:focus {
+    border-color: var(--lime-dark);
+    box-shadow: 0 0 0 4px rgba(213,237,114,.22);
+}
+
+.input-wrapper:focus-within > i {
+    color: var(--graphite);
+}
+
+/* =====================================================
+   AFFICHER / MASQUER LE MOT DE PASSE
+   ===================================================== */
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.toggle-password:hover {
+    background: var(--ivory);
+    color: var(--graphite);
+}
+
+.toggle-password i {
+    font-size: 20px;
+}
+
+/* =====================================================
+   MESSAGES DE VALIDATION JSF
+   ===================================================== */
+
+.field-error {
+    display: block;
+    margin-top: 7px;
+
+    color: var(--danger);
+    font-size: 11px;
+}
+
+.messages {
+    display: block;
+    margin-bottom: 22px;
+
+    color: var(--danger);
+    font-size: 12px;
+}
+
+.messages ul {
+    padding: 13px 16px 13px 32px;
+
+    border: 1px solid #F2D2CB;
+    border-radius: var(--radius-sm);
+
+    background: var(--danger-soft);
+}
+
+.messages li {
+    margin: 4px 0;
+}
+
+/* =====================================================
+   BOUTON DE CONNEXION
+   ===================================================== */
+
+.login-button {
+    width: 100%;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    background: var(--graphite);
+    color: var(--lime);
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .5px;
+
+    cursor: pointer;
+
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.login-button:hover {
+    background: var(--graphite-soft);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+/* =====================================================
+   BAS DE PAGE
+   ===================================================== */
+
+.login-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-top: 36px;
+    padding-top: 23px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.login-bottom span:first-child {
+    color: var(--graphite);
+    font-weight: 700;
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE : TABLETTES
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    .login-visual {
+        padding: 45px 40px;
+    }
+
+    .login-form-section {
+        padding: 45px 30px;
+    }
+
+    .brand {
+        margin-bottom: 75px;
+    }
+
+    .visual-text h1 {
+        font-size: 49px;
+    }
+
+    .visual-footer {
+        margin-top: 75px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE : MOBILES
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        display: none;
+    }
+
+    .login-form-section {
+        min-height: 100vh;
+        padding: 45px 25px;
+    }
+
+    .login-card {
+        max-width: 460px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+
+        margin-bottom: 55px;
+
+        color: var(--graphite);
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .mobile-brand i {
+        width: 43px;
+        height: 43px;
+
+        display: grid;
+        place-items: center;
+
+        border-radius: 13px;
+
+        background: var(--lime);
+        color: var(--graphite);
+        font-size: 23px;
+    }
+
+    .mobile-brand span {
+        color: var(--graphite);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .login-form-section {
+        padding: 35px 22px;
+    }
+
+    .mobile-brand {
+        margin-bottom: 45px;
+    }
+
+    .form-heading {
+        margin-bottom: 30px;
+    }
+
+    .form-heading h2 {
+        font-size: 42px;
+    }
+
+    .form-options {
+        font-size: 11px;
+    }
+
+    .login-bottom {
+        margin-top: 28px;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITÉ
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

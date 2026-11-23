@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditSalleTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditSalleLabel_idSalle}" for="idSalle" />
+                    <h:inputText id="idSalle" value="#{salleController.selected.idSalle}" title="#{bundle.EditSalleTitle_idSalle}" required="true" requiredMessage="#{bundle.EditSalleRequiredMessage_idSalle}"/>
+                    <h:outputLabel value="#{bundle.EditSalleLabel_idEtablissement}" for="idEtablissement" />
+                    <h:selectOneMenu id="idEtablissement" value="#{salleController.selected.idEtablissement}" title="#{bundle.EditSalleTitle_idEtablissement}" required="true" requiredMessage="#{bundle.EditSalleRequiredMessage_idEtablissement}">
+                        <f:selectItems value="#{etablissementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditSalleLabel_code}" for="code" />
+                    <h:inputText id="code" value="#{salleController.selected.code}" title="#{bundle.EditSalleTitle_code}" required="true" requiredMessage="#{bundle.EditSalleRequiredMessage_code}"/>
+                    <h:outputLabel value="#{bundle.EditSalleLabel_capacite}" for="capacite" />
+                    <h:inputText id="capacite" value="#{salleController.selected.capacite}" title="#{bundle.EditSalleTitle_capacite}" required="true" requiredMessage="#{bundle.EditSalleRequiredMessage_capacite}"/>
+                    <h:outputLabel value="#{bundle.EditSalleLabel_localisation}" for="localisation" />
+                    <h:inputText id="localisation" value="#{salleController.selected.localisation}" title="#{bundle.EditSalleTitle_localisation}" />
+                </h:panelGrid>
+                <h:commandLink action="#{salleController.update}" value="#{bundle.EditSalleSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditSalleViewLink}"/>
+                <br />
+                <h:commandLink action="#{salleController.prepareList}" value="#{bundle.EditSalleShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditSalleIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

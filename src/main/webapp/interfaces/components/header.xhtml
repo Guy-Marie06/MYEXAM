@@ -1,0 +1,45 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets">
+    <header class="topbar">
+
+        <div class="topbar-left">
+            <button type="button"
+                    class="icon-button menu-toggle"
+                    id="menuToggle"
+                    aria-label="Ouvrir le menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>MYEXAM</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <strong id="breadcrumbCurrent">Accueil</strong>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="topbar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search"
+                       id="globalSearch"
+                       placeholder="Rechercher dans cette page..."
+                       autocomplete="off"/>
+            </div>
+
+            <div class="topbar-date" id="todayDate">
+                <i class="fa-regular fa-calendar"></i>
+                <span></span>
+            </div>
+
+            <div class="topbar-user">
+                <div class="topbar-avatar">Profil</div>
+                <div class="topbar-user-info">
+                    <span>Compte actif</span>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+</ui:composition>

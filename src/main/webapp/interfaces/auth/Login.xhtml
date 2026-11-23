@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:pt="jakarta.faces.passthrough">
+
+<h:head>
+    <title>Login Page</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+          rel="stylesheet"/>
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+          rel="stylesheet"/>
+
+    <h:outputStylesheet library="css" name="Login.css"/>
+</h:head>
+
+<h:body>
+
+    <main class="login-container">
+
+        <section class="login-visual">
+
+            <div class="visual-overlay"></div>
+
+            <div class="visual-content">
+
+                <div class="brand">
+                    <i class='bx bxs-graduation'></i>
+                    <span>MYEXAM</span>
+                </div>
+
+                <div class="visual-text">
+                    <h1>La gestion académique,
+                        <span>simplifiée.</span>
+                    </h1>
+
+                    <p>
+                        Une plateforme centralisée pour organiser les évaluations,
+                        suivre les résultats et accompagner le parcours académique.
+                    </p>
+                </div>
+
+                <div class="visual-footer">
+                    <span>MYEXAM - Gestion des évaluations</span>
+                    <span>Excellence &amp; Organisation</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="mobile-brand">
+                    <i class='bx bxs-graduation'></i>
+                    <span>MYEXAM</span>
+                </div>
+
+                <div class="form-heading">
+                    <h2>Connexion</h2>
+                    <p>Connectez-vous pour accéder à votre espace.</p>
+                </div>
+
+                <h:form id="loginForm">
+
+                    <h:messages globalOnly="true"
+                                layout="list"
+                                styleClass="messages"/>
+
+                    <div class="form-group">
+
+                        <h:outputLabel for="email" value="Adresse e-mail"/>
+
+                        <div class="input-wrapper">
+                            <i class='bx bx-envelope'></i>
+
+                            <h:inputText id="email"
+                                         value="#{authentificationController.email}"
+                                         required="true"
+                                         requiredMessage="Veuillez saisir votre adresse e-mail."
+                                         maxlength="150"
+                                         styleClass="form-input"
+                                         autocomplete="username"
+                                         pt:placeholder="myexam@gmail.com">
+                                <f:validateLength maximum="150"/>
+                            </h:inputText>
+                        </div>
+
+                        <h:message for="email" styleClass="field-error"/>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="password-label">
+                            <h:outputLabel for="password" value="Mot de passe"/>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <i class='bx bx-lock-alt'></i>
+
+                            <h:inputSecret id="password"
+                                           value="#{authentificationController.motDePasse}"
+                                           required="true"
+                                           requiredMessage="Veuillez saisir votre mot de passe."
+                                           styleClass="form-input"
+                                           autocomplete="off"
+                                           pt:placeholder="Votre mot de passe"/>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    onclick="togglePassword()"
+                                    aria-label="Afficher ou masquer le mot de passe">
+                                <i class='bx bx-show' id="passwordIcon"></i>
+                            </button>
+                        </div>
+
+                        <h:message for="password" styleClass="field-error"/>
+
+                    </div>
+
+                    <h:commandButton value="Se connecter"
+                                     action="#{authentificationController.seConnecter}"
+                                     styleClass="login-button"/>
+
+                </h:form>
+
+                <div class="login-bottom">
+                    <span>© 2026 MYEXAM</span>
+                    <span>Gestion des évaluations universitaires</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="text/javascript">
+        function togglePassword() {
+            const input = document.getElementById(
+                'loginForm:password'
+            );
+
+            const icon = document.getElementById('passwordIcon');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bx-show', 'bx-hide');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bx-hide', 'bx-show');
+            }
+        }
+    </script>
+
+</h:body>
+</html>

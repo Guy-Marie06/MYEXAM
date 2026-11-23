@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditEtablissementTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditEtablissementLabel_idEtablissement}" for="idEtablissement" />
+                    <h:inputText id="idEtablissement" value="#{etablissementController.selected.idEtablissement}" title="#{bundle.EditEtablissementTitle_idEtablissement}" required="true" requiredMessage="#{bundle.EditEtablissementRequiredMessage_idEtablissement}"/>
+                    <h:outputLabel value="#{bundle.EditEtablissementLabel_nom}" for="nom" />
+                    <h:inputText id="nom" value="#{etablissementController.selected.nom}" title="#{bundle.EditEtablissementTitle_nom}" required="true" requiredMessage="#{bundle.EditEtablissementRequiredMessage_nom}"/>
+                    <h:outputLabel value="#{bundle.EditEtablissementLabel_sigle}" for="sigle" />
+                    <h:inputText id="sigle" value="#{etablissementController.selected.sigle}" title="#{bundle.EditEtablissementTitle_sigle}" />
+                    <h:outputLabel value="#{bundle.EditEtablissementLabel_adresse}" for="adresse" />
+                    <h:inputText id="adresse" value="#{etablissementController.selected.adresse}" title="#{bundle.EditEtablissementTitle_adresse}" />
+                    <h:outputLabel value="#{bundle.EditEtablissementLabel_email}" for="email" />
+                    <h:inputText id="email" value="#{etablissementController.selected.email}" title="#{bundle.EditEtablissementTitle_email}" />
+                    <h:outputLabel value="#{bundle.EditEtablissementLabel_telephone}" for="telephone" />
+                    <h:inputText id="telephone" value="#{etablissementController.selected.telephone}" title="#{bundle.EditEtablissementTitle_telephone}" />
+                    <h:outputLabel value="#{bundle.EditEtablissementLabel_statut}" for="statut" />
+                    <h:inputText id="statut" value="#{etablissementController.selected.statut}" title="#{bundle.EditEtablissementTitle_statut}" required="true" requiredMessage="#{bundle.EditEtablissementRequiredMessage_statut}"/>
+                </h:panelGrid>
+                <h:commandLink action="#{etablissementController.update}" value="#{bundle.EditEtablissementSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditEtablissementViewLink}"/>
+                <br />
+                <h:commandLink action="#{etablissementController.prepareList}" value="#{bundle.EditEtablissementShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditEtablissementIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

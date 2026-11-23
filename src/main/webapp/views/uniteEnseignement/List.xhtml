@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListUniteEnseignementTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListUniteEnseignementEmpty}" rendered="#{uniteEnseignementController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{uniteEnseignementController.items.rowCount > 0}">
+                    <h:outputText value="#{uniteEnseignementController.pagination.pageFirstItem + 1}..#{uniteEnseignementController.pagination.pageLastItem + 1}/#{uniteEnseignementController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{uniteEnseignementController.previous}" value="#{bundle.Previous} #{uniteEnseignementController.pagination.pageSize}" rendered="#{uniteEnseignementController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{uniteEnseignementController.next}" value="#{bundle.Next} #{uniteEnseignementController.pagination.pageSize}" rendered="#{uniteEnseignementController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{uniteEnseignementController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUniteEnseignementTitle_idUe}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idUe}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUniteEnseignementTitle_idEtablissement}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idEtablissement}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUniteEnseignementTitle_code}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.code}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUniteEnseignementTitle_libelle}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.libelle}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListUniteEnseignementTitle_description}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.description}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{uniteEnseignementController.prepareView}" value="#{bundle.ListUniteEnseignementViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{uniteEnseignementController.prepareEdit}" value="#{bundle.ListUniteEnseignementEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{uniteEnseignementController.destroy}" value="#{bundle.ListUniteEnseignementDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{uniteEnseignementController.prepareCreate}" value="#{bundle.ListUniteEnseignementCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListUniteEnseignementIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewResultatSemestreTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewResultatSemestreLabel_idResultatSemestre}"/>
+                    <h:outputText value="#{resultatSemestreController.selected.idResultatSemestre}" title="#{bundle.ViewResultatSemestreTitle_idResultatSemestre}"/>
+                    <h:outputText value="#{bundle.ViewResultatSemestreLabel_creditsTotaux}"/>
+                    <h:outputText value="#{resultatSemestreController.selected.creditsTotaux}" title="#{bundle.ViewResultatSemestreTitle_creditsTotaux}"/>
+                    <h:outputText value="#{bundle.ViewResultatSemestreLabel_creditsAcquis}"/>
+                    <h:outputText value="#{resultatSemestreController.selected.creditsAcquis}" title="#{bundle.ViewResultatSemestreTitle_creditsAcquis}"/>
+                    <h:outputText value="#{bundle.ViewResultatSemestreLabel_statutValidation}"/>
+                    <h:outputText value="#{resultatSemestreController.selected.statutValidation}" title="#{bundle.ViewResultatSemestreTitle_statutValidation}"/>
+                    <h:outputText value="#{bundle.ViewResultatSemestreLabel_idSemestre}"/>
+                    <h:outputText value="#{resultatSemestreController.selected.idSemestre}" title="#{bundle.ViewResultatSemestreTitle_idSemestre}"/>
+                    <h:outputText value="#{bundle.ViewResultatSemestreLabel_idVersionCalcul}"/>
+                    <h:outputText value="#{resultatSemestreController.selected.idVersionCalcul}" title="#{bundle.ViewResultatSemestreTitle_idVersionCalcul}"/>
+                    <h:outputText value="#{bundle.ViewResultatSemestreLabel_moyenne}"/>
+                    <h:outputText value="#{resultatSemestreController.selected.moyenne}" title="#{bundle.ViewResultatSemestreTitle_moyenne}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{resultatSemestreController.destroyAndView}" value="#{bundle.ViewResultatSemestreDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewResultatSemestreEditLink}"/>
+                <br />
+                <h:commandLink action="#{resultatSemestreController.prepareCreate}" value="#{bundle.ViewResultatSemestreCreateLink}" />
+                <br />
+                <h:commandLink action="#{resultatSemestreController.prepareList}" value="#{bundle.ViewResultatSemestreShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewResultatSemestreIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

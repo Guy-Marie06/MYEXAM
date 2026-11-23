@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateBulletinTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_idBulletin}" for="idBulletin" />
+                    <h:inputText id="idBulletin" value="#{bulletinController.selected.idBulletin}" title="#{bundle.CreateBulletinTitle_idBulletin}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_idBulletin}"/>
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_dateGeneration}" for="dateGeneration" />
+                    <h:inputText id="dateGeneration" value="#{bulletinController.selected.dateGeneration}" title="#{bundle.CreateBulletinTitle_dateGeneration}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_dateGeneration}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_cheminFichier}" for="cheminFichier" />
+                    <h:inputText id="cheminFichier" value="#{bulletinController.selected.cheminFichier}" title="#{bundle.CreateBulletinTitle_cheminFichier}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_cheminFichier}"/>
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_idInscription}" for="idInscription" />
+                    <h:selectOneMenu id="idInscription" value="#{bulletinController.selected.idInscription}" title="#{bundle.CreateBulletinTitle_idInscription}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_idInscription}">
+                        <f:selectItems value="#{inscriptionController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_idSemestre}" for="idSemestre" />
+                    <h:selectOneMenu id="idSemestre" value="#{bulletinController.selected.idSemestre}" title="#{bundle.CreateBulletinTitle_idSemestre}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_idSemestre}">
+                        <f:selectItems value="#{semestreController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_idVersionCalcul}" for="idVersionCalcul" />
+                    <h:selectOneMenu id="idVersionCalcul" value="#{bulletinController.selected.idVersionCalcul}" title="#{bundle.CreateBulletinTitle_idVersionCalcul}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_idVersionCalcul}">
+                        <f:selectItems value="#{versionCalculController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_version}" for="version" />
+                    <h:inputText id="version" value="#{bulletinController.selected.version}" title="#{bundle.CreateBulletinTitle_version}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_version}"/>
+                    <h:outputLabel value="#{bundle.CreateBulletinLabel_statut}" for="statut" />
+                    <h:inputText id="statut" value="#{bulletinController.selected.statut}" title="#{bundle.CreateBulletinTitle_statut}" required="true" requiredMessage="#{bundle.CreateBulletinRequiredMessage_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{bulletinController.create}" value="#{bundle.CreateBulletinSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{bulletinController.prepareList}" value="#{bundle.CreateBulletinShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateBulletinIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

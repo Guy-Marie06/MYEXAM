@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListAffectationEnseignantTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListAffectationEnseignantEmpty}" rendered="#{affectationEnseignantController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{affectationEnseignantController.items.rowCount > 0}">
+                    <h:outputText value="#{affectationEnseignantController.pagination.pageFirstItem + 1}..#{affectationEnseignantController.pagination.pageLastItem + 1}/#{affectationEnseignantController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{affectationEnseignantController.previous}" value="#{bundle.Previous} #{affectationEnseignantController.pagination.pageSize}" rendered="#{affectationEnseignantController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{affectationEnseignantController.next}" value="#{bundle.Next} #{affectationEnseignantController.pagination.pageSize}" rendered="#{affectationEnseignantController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{affectationEnseignantController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListAffectationEnseignantTitle_idAffectation}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idAffectation}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListAffectationEnseignantTitle_dateDebut}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateDebut}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListAffectationEnseignantTitle_dateFin}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateFin}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListAffectationEnseignantTitle_idEnseignant}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idEnseignant}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListAffectationEnseignantTitle_idUeMatiere}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idUeMatiere}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListAffectationEnseignantTitle_statut}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.statut}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{affectationEnseignantController.prepareView}" value="#{bundle.ListAffectationEnseignantViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{affectationEnseignantController.prepareEdit}" value="#{bundle.ListAffectationEnseignantEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{affectationEnseignantController.destroy}" value="#{bundle.ListAffectationEnseignantDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{affectationEnseignantController.prepareCreate}" value="#{bundle.ListAffectationEnseignantCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListAffectationEnseignantIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

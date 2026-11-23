@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewVVersionsCalculCourantesTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_idVersionCalcul}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.idVersionCalcul}" title="#{bundle.ViewVVersionsCalculCourantesTitle_idVersionCalcul}"/>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_numeroVersion}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.numeroVersion}" title="#{bundle.ViewVVersionsCalculCourantesTitle_numeroVersion}"/>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_dateCalcul}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.dateCalcul}" title="#{bundle.ViewVVersionsCalculCourantesTitle_dateCalcul}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_idInscription}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.idInscription}" title="#{bundle.ViewVVersionsCalculCourantesTitle_idInscription}"/>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_idProgramme}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.idProgramme}" title="#{bundle.ViewVVersionsCalculCourantesTitle_idProgramme}"/>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_idSemestre}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.idSemestre}" title="#{bundle.ViewVVersionsCalculCourantesTitle_idSemestre}"/>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_idUtilisateur}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.idUtilisateur}" title="#{bundle.ViewVVersionsCalculCourantesTitle_idUtilisateur}"/>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_motif}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.motif}" title="#{bundle.ViewVVersionsCalculCourantesTitle_motif}"/>
+                    <h:outputText value="#{bundle.ViewVVersionsCalculCourantesLabel_statut}"/>
+                    <h:outputText value="#{vVersionsCalculCourantesController.selected.statut}" title="#{bundle.ViewVVersionsCalculCourantesTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{vVersionsCalculCourantesController.destroyAndView}" value="#{bundle.ViewVVersionsCalculCourantesDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewVVersionsCalculCourantesEditLink}"/>
+                <br />
+                <h:commandLink action="#{vVersionsCalculCourantesController.prepareCreate}" value="#{bundle.ViewVVersionsCalculCourantesCreateLink}" />
+                <br />
+                <h:commandLink action="#{vVersionsCalculCourantesController.prepareList}" value="#{bundle.ViewVVersionsCalculCourantesShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewVVersionsCalculCourantesIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

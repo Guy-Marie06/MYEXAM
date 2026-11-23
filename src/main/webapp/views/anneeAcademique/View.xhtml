@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewAnneeAcademiqueTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewAnneeAcademiqueLabel_idAnnee}"/>
+                    <h:outputText value="#{anneeAcademiqueController.selected.idAnnee}" title="#{bundle.ViewAnneeAcademiqueTitle_idAnnee}"/>
+                    <h:outputText value="#{bundle.ViewAnneeAcademiqueLabel_dateDebut}"/>
+                    <h:outputText value="#{anneeAcademiqueController.selected.dateDebut}" title="#{bundle.ViewAnneeAcademiqueTitle_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewAnneeAcademiqueLabel_dateFin}"/>
+                    <h:outputText value="#{anneeAcademiqueController.selected.dateFin}" title="#{bundle.ViewAnneeAcademiqueTitle_dateFin}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewAnneeAcademiqueLabel_idEtablissement}"/>
+                    <h:outputText value="#{anneeAcademiqueController.selected.idEtablissement}" title="#{bundle.ViewAnneeAcademiqueTitle_idEtablissement}"/>
+                    <h:outputText value="#{bundle.ViewAnneeAcademiqueLabel_libelle}"/>
+                    <h:outputText value="#{anneeAcademiqueController.selected.libelle}" title="#{bundle.ViewAnneeAcademiqueTitle_libelle}"/>
+                    <h:outputText value="#{bundle.ViewAnneeAcademiqueLabel_statut}"/>
+                    <h:outputText value="#{anneeAcademiqueController.selected.statut}" title="#{bundle.ViewAnneeAcademiqueTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{anneeAcademiqueController.destroyAndView}" value="#{bundle.ViewAnneeAcademiqueDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewAnneeAcademiqueEditLink}"/>
+                <br />
+                <h:commandLink action="#{anneeAcademiqueController.prepareCreate}" value="#{bundle.ViewAnneeAcademiqueCreateLink}" />
+                <br />
+                <h:commandLink action="#{anneeAcademiqueController.prepareList}" value="#{bundle.ViewAnneeAcademiqueShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewAnneeAcademiqueIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditUeMatiereTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditUeMatiereLabel_idUeMatiere}" for="idUeMatiere" />
+                    <h:inputText id="idUeMatiere" value="#{ueMatiereController.selected.idUeMatiere}" title="#{bundle.EditUeMatiereTitle_idUeMatiere}" required="true" requiredMessage="#{bundle.EditUeMatiereRequiredMessage_idUeMatiere}"/>
+                    <h:outputLabel value="#{bundle.EditUeMatiereLabel_idMatiere}" for="idMatiere" />
+                    <h:selectOneMenu id="idMatiere" value="#{ueMatiereController.selected.idMatiere}" title="#{bundle.EditUeMatiereTitle_idMatiere}" required="true" requiredMessage="#{bundle.EditUeMatiereRequiredMessage_idMatiere}">
+                        <f:selectItems value="#{matiereController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditUeMatiereLabel_idProgrammeUe}" for="idProgrammeUe" />
+                    <h:selectOneMenu id="idProgrammeUe" value="#{ueMatiereController.selected.idProgrammeUe}" title="#{bundle.EditUeMatiereTitle_idProgrammeUe}" required="true" requiredMessage="#{bundle.EditUeMatiereRequiredMessage_idProgrammeUe}">
+                        <f:selectItems value="#{programmeUeController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditUeMatiereLabel_credits}" for="credits" />
+                    <h:inputText id="credits" value="#{ueMatiereController.selected.credits}" title="#{bundle.EditUeMatiereTitle_credits}" required="true" requiredMessage="#{bundle.EditUeMatiereRequiredMessage_credits}"/>
+                </h:panelGrid>
+                <h:commandLink action="#{ueMatiereController.update}" value="#{bundle.EditUeMatiereSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditUeMatiereViewLink}"/>
+                <br />
+                <h:commandLink action="#{ueMatiereController.prepareList}" value="#{bundle.EditUeMatiereShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditUeMatiereIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

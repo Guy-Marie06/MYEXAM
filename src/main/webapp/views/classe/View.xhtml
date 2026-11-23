@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewClasseTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewClasseLabel_idClasse}"/>
+                    <h:outputText value="#{classeController.selected.idClasse}" title="#{bundle.ViewClasseTitle_idClasse}"/>
+                    <h:outputText value="#{bundle.ViewClasseLabel_idFiliere}"/>
+                    <h:outputText value="#{classeController.selected.idFiliere}" title="#{bundle.ViewClasseTitle_idFiliere}"/>
+                    <h:outputText value="#{bundle.ViewClasseLabel_idNiveau}"/>
+                    <h:outputText value="#{classeController.selected.idNiveau}" title="#{bundle.ViewClasseTitle_idNiveau}"/>
+                    <h:outputText value="#{bundle.ViewClasseLabel_libelle}"/>
+                    <h:outputText value="#{classeController.selected.libelle}" title="#{bundle.ViewClasseTitle_libelle}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{classeController.destroyAndView}" value="#{bundle.ViewClasseDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewClasseEditLink}"/>
+                <br />
+                <h:commandLink action="#{classeController.prepareCreate}" value="#{bundle.ViewClasseCreateLink}" />
+                <br />
+                <h:commandLink action="#{classeController.prepareList}" value="#{bundle.ViewClasseShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewClasseIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

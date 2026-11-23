@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewProgrammeAcademiqueTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewProgrammeAcademiqueLabel_idProgramme}"/>
+                    <h:outputText value="#{programmeAcademiqueController.selected.idProgramme}" title="#{bundle.ViewProgrammeAcademiqueTitle_idProgramme}"/>
+                    <h:outputText value="#{bundle.ViewProgrammeAcademiqueLabel_dateCreation}"/>
+                    <h:outputText value="#{programmeAcademiqueController.selected.dateCreation}" title="#{bundle.ViewProgrammeAcademiqueTitle_dateCreation}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewProgrammeAcademiqueLabel_idAnnee}"/>
+                    <h:outputText value="#{programmeAcademiqueController.selected.idAnnee}" title="#{bundle.ViewProgrammeAcademiqueTitle_idAnnee}"/>
+                    <h:outputText value="#{bundle.ViewProgrammeAcademiqueLabel_idClasse}"/>
+                    <h:outputText value="#{programmeAcademiqueController.selected.idClasse}" title="#{bundle.ViewProgrammeAcademiqueTitle_idClasse}"/>
+                    <h:outputText value="#{bundle.ViewProgrammeAcademiqueLabel_version}"/>
+                    <h:outputText value="#{programmeAcademiqueController.selected.version}" title="#{bundle.ViewProgrammeAcademiqueTitle_version}"/>
+                    <h:outputText value="#{bundle.ViewProgrammeAcademiqueLabel_statut}"/>
+                    <h:outputText value="#{programmeAcademiqueController.selected.statut}" title="#{bundle.ViewProgrammeAcademiqueTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{programmeAcademiqueController.destroyAndView}" value="#{bundle.ViewProgrammeAcademiqueDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewProgrammeAcademiqueEditLink}"/>
+                <br />
+                <h:commandLink action="#{programmeAcademiqueController.prepareCreate}" value="#{bundle.ViewProgrammeAcademiqueCreateLink}" />
+                <br />
+                <h:commandLink action="#{programmeAcademiqueController.prepareList}" value="#{bundle.ViewProgrammeAcademiqueShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewProgrammeAcademiqueIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

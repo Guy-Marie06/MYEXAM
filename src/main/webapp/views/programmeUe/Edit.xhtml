@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditProgrammeUeTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditProgrammeUeLabel_idProgrammeUe}" for="idProgrammeUe" />
+                    <h:inputText id="idProgrammeUe" value="#{programmeUeController.selected.idProgrammeUe}" title="#{bundle.EditProgrammeUeTitle_idProgrammeUe}" required="true" requiredMessage="#{bundle.EditProgrammeUeRequiredMessage_idProgrammeUe}"/>
+                    <h:outputLabel value="#{bundle.EditProgrammeUeLabel_idProgramme}" for="idProgramme" />
+                    <h:selectOneMenu id="idProgramme" value="#{programmeUeController.selected.idProgramme}" title="#{bundle.EditProgrammeUeTitle_idProgramme}" required="true" requiredMessage="#{bundle.EditProgrammeUeRequiredMessage_idProgramme}">
+                        <f:selectItems value="#{programmeAcademiqueController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditProgrammeUeLabel_idSemestre}" for="idSemestre" />
+                    <h:selectOneMenu id="idSemestre" value="#{programmeUeController.selected.idSemestre}" title="#{bundle.EditProgrammeUeTitle_idSemestre}" required="true" requiredMessage="#{bundle.EditProgrammeUeRequiredMessage_idSemestre}">
+                        <f:selectItems value="#{semestreController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditProgrammeUeLabel_idUe}" for="idUe" />
+                    <h:selectOneMenu id="idUe" value="#{programmeUeController.selected.idUe}" title="#{bundle.EditProgrammeUeTitle_idUe}" required="true" requiredMessage="#{bundle.EditProgrammeUeRequiredMessage_idUe}">
+                        <f:selectItems value="#{uniteEnseignementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                </h:panelGrid>
+                <h:commandLink action="#{programmeUeController.update}" value="#{bundle.EditProgrammeUeSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditProgrammeUeViewLink}"/>
+                <br />
+                <h:commandLink action="#{programmeUeController.prepareList}" value="#{bundle.EditProgrammeUeShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditProgrammeUeIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewVersionCalculTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_idVersionCalcul}"/>
+                    <h:outputText value="#{versionCalculController.selected.idVersionCalcul}" title="#{bundle.ViewVersionCalculTitle_idVersionCalcul}"/>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_numeroVersion}"/>
+                    <h:outputText value="#{versionCalculController.selected.numeroVersion}" title="#{bundle.ViewVersionCalculTitle_numeroVersion}"/>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_dateCalcul}"/>
+                    <h:outputText value="#{versionCalculController.selected.dateCalcul}" title="#{bundle.ViewVersionCalculTitle_dateCalcul}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_idInscription}"/>
+                    <h:outputText value="#{versionCalculController.selected.idInscription}" title="#{bundle.ViewVersionCalculTitle_idInscription}"/>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_idProgramme}"/>
+                    <h:outputText value="#{versionCalculController.selected.idProgramme}" title="#{bundle.ViewVersionCalculTitle_idProgramme}"/>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_idSemestre}"/>
+                    <h:outputText value="#{versionCalculController.selected.idSemestre}" title="#{bundle.ViewVersionCalculTitle_idSemestre}"/>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_idUtilisateur}"/>
+                    <h:outputText value="#{versionCalculController.selected.idUtilisateur}" title="#{bundle.ViewVersionCalculTitle_idUtilisateur}"/>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_motif}"/>
+                    <h:outputText value="#{versionCalculController.selected.motif}" title="#{bundle.ViewVersionCalculTitle_motif}"/>
+                    <h:outputText value="#{bundle.ViewVersionCalculLabel_statut}"/>
+                    <h:outputText value="#{versionCalculController.selected.statut}" title="#{bundle.ViewVersionCalculTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{versionCalculController.destroyAndView}" value="#{bundle.ViewVersionCalculDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewVersionCalculEditLink}"/>
+                <br />
+                <h:commandLink action="#{versionCalculController.prepareCreate}" value="#{bundle.ViewVersionCalculCreateLink}" />
+                <br />
+                <h:commandLink action="#{versionCalculController.prepareList}" value="#{bundle.ViewVersionCalculShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewVersionCalculIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

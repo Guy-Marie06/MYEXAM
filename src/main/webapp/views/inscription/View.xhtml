@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewInscriptionTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewInscriptionLabel_idInscription}"/>
+                    <h:outputText value="#{inscriptionController.selected.idInscription}" title="#{bundle.ViewInscriptionTitle_idInscription}"/>
+                    <h:outputText value="#{bundle.ViewInscriptionLabel_dateInscription}"/>
+                    <h:outputText value="#{inscriptionController.selected.dateInscription}" title="#{bundle.ViewInscriptionTitle_dateInscription}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewInscriptionLabel_idAnnee}"/>
+                    <h:outputText value="#{inscriptionController.selected.idAnnee}" title="#{bundle.ViewInscriptionTitle_idAnnee}"/>
+                    <h:outputText value="#{bundle.ViewInscriptionLabel_idClasse}"/>
+                    <h:outputText value="#{inscriptionController.selected.idClasse}" title="#{bundle.ViewInscriptionTitle_idClasse}"/>
+                    <h:outputText value="#{bundle.ViewInscriptionLabel_idEtudiant}"/>
+                    <h:outputText value="#{inscriptionController.selected.idEtudiant}" title="#{bundle.ViewInscriptionTitle_idEtudiant}"/>
+                    <h:outputText value="#{bundle.ViewInscriptionLabel_statut}"/>
+                    <h:outputText value="#{inscriptionController.selected.statut}" title="#{bundle.ViewInscriptionTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{inscriptionController.destroyAndView}" value="#{bundle.ViewInscriptionDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewInscriptionEditLink}"/>
+                <br />
+                <h:commandLink action="#{inscriptionController.prepareCreate}" value="#{bundle.ViewInscriptionCreateLink}" />
+                <br />
+                <h:commandLink action="#{inscriptionController.prepareList}" value="#{bundle.ViewInscriptionShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewInscriptionIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

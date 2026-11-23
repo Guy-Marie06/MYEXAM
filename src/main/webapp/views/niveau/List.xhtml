@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListNiveauTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListNiveauEmpty}" rendered="#{niveauController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{niveauController.items.rowCount > 0}">
+                    <h:outputText value="#{niveauController.pagination.pageFirstItem + 1}..#{niveauController.pagination.pageLastItem + 1}/#{niveauController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{niveauController.previous}" value="#{bundle.Previous} #{niveauController.pagination.pageSize}" rendered="#{niveauController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{niveauController.next}" value="#{bundle.Next} #{niveauController.pagination.pageSize}" rendered="#{niveauController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{niveauController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListNiveauTitle_idNiveau}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idNiveau}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListNiveauTitle_idEtablissement}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idEtablissement}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListNiveauTitle_libelle}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.libelle}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListNiveauTitle_ordre}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.ordre}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{niveauController.prepareView}" value="#{bundle.ListNiveauViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{niveauController.prepareEdit}" value="#{bundle.ListNiveauEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{niveauController.destroy}" value="#{bundle.ListNiveauDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{niveauController.prepareCreate}" value="#{bundle.ListNiveauCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListNiveauIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

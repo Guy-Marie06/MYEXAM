@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditConseilTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditConseilLabel_idConseil}" for="idConseil" />
+                    <h:inputText id="idConseil" value="#{conseilController.selected.idConseil}" title="#{bundle.EditConseilTitle_idConseil}" required="true" requiredMessage="#{bundle.EditConseilRequiredMessage_idConseil}"/>
+                    <h:outputLabel value="#{bundle.EditConseilLabel_dateConseil}" for="dateConseil" />
+                    <h:inputText id="dateConseil" value="#{conseilController.selected.dateConseil}" title="#{bundle.EditConseilTitle_dateConseil}" required="true" requiredMessage="#{bundle.EditConseilRequiredMessage_dateConseil}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.EditConseilLabel_idAnnee}" for="idAnnee" />
+                    <h:selectOneMenu id="idAnnee" value="#{conseilController.selected.idAnnee}" title="#{bundle.EditConseilTitle_idAnnee}" required="true" requiredMessage="#{bundle.EditConseilRequiredMessage_idAnnee}">
+                        <f:selectItems value="#{anneeAcademiqueController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditConseilLabel_idEtablissement}" for="idEtablissement" />
+                    <h:selectOneMenu id="idEtablissement" value="#{conseilController.selected.idEtablissement}" title="#{bundle.EditConseilTitle_idEtablissement}" required="true" requiredMessage="#{bundle.EditConseilRequiredMessage_idEtablissement}">
+                        <f:selectItems value="#{etablissementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditConseilLabel_observations}" for="observations" />
+                    <h:inputText id="observations" value="#{conseilController.selected.observations}" title="#{bundle.EditConseilTitle_observations}" />
+                </h:panelGrid>
+                <h:commandLink action="#{conseilController.update}" value="#{bundle.EditConseilSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditConseilViewLink}"/>
+                <br />
+                <h:commandLink action="#{conseilController.prepareList}" value="#{bundle.EditConseilShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditConseilIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

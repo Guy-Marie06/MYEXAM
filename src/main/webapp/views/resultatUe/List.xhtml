@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListResultatUeTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListResultatUeEmpty}" rendered="#{resultatUeController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{resultatUeController.items.rowCount > 0}">
+                    <h:outputText value="#{resultatUeController.pagination.pageFirstItem + 1}..#{resultatUeController.pagination.pageLastItem + 1}/#{resultatUeController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{resultatUeController.previous}" value="#{bundle.Previous} #{resultatUeController.pagination.pageSize}" rendered="#{resultatUeController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{resultatUeController.next}" value="#{bundle.Next} #{resultatUeController.pagination.pageSize}" rendered="#{resultatUeController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{resultatUeController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListResultatUeTitle_idResultatUe}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idResultatUe}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListResultatUeTitle_creditsTotaux}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.creditsTotaux}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListResultatUeTitle_creditsAcquis}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.creditsAcquis}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListResultatUeTitle_statutValidation}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.statutValidation}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListResultatUeTitle_idProgrammeUe}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idProgrammeUe}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListResultatUeTitle_idVersionCalcul}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idVersionCalcul}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListResultatUeTitle_moyenne}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.moyenne}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{resultatUeController.prepareView}" value="#{bundle.ListResultatUeViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{resultatUeController.prepareEdit}" value="#{bundle.ListResultatUeEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{resultatUeController.destroy}" value="#{bundle.ListResultatUeDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{resultatUeController.prepareCreate}" value="#{bundle.ListResultatUeCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListResultatUeIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

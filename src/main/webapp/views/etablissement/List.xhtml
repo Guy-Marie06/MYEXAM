@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListEtablissementTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListEtablissementEmpty}" rendered="#{etablissementController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{etablissementController.items.rowCount > 0}">
+                    <h:outputText value="#{etablissementController.pagination.pageFirstItem + 1}..#{etablissementController.pagination.pageLastItem + 1}/#{etablissementController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{etablissementController.previous}" value="#{bundle.Previous} #{etablissementController.pagination.pageSize}" rendered="#{etablissementController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{etablissementController.next}" value="#{bundle.Next} #{etablissementController.pagination.pageSize}" rendered="#{etablissementController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{etablissementController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListEtablissementTitle_idEtablissement}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idEtablissement}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListEtablissementTitle_nom}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.nom}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListEtablissementTitle_sigle}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.sigle}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListEtablissementTitle_adresse}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.adresse}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListEtablissementTitle_email}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.email}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListEtablissementTitle_telephone}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.telephone}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListEtablissementTitle_statut}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.statut}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{etablissementController.prepareView}" value="#{bundle.ListEtablissementViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{etablissementController.prepareEdit}" value="#{bundle.ListEtablissementEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{etablissementController.destroy}" value="#{bundle.ListEtablissementDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{etablissementController.prepareCreate}" value="#{bundle.ListEtablissementCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListEtablissementIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

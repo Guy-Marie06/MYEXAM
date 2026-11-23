@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateSessionEvaluationTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateSessionEvaluationLabel_idSession}" for="idSession" />
+                    <h:inputText id="idSession" value="#{sessionEvaluationController.selected.idSession}" title="#{bundle.CreateSessionEvaluationTitle_idSession}" required="true" requiredMessage="#{bundle.CreateSessionEvaluationRequiredMessage_idSession}"/>
+                    <h:outputLabel value="#{bundle.CreateSessionEvaluationLabel_typeSession}" for="typeSession" />
+                    <h:inputText id="typeSession" value="#{sessionEvaluationController.selected.typeSession}" title="#{bundle.CreateSessionEvaluationTitle_typeSession}" required="true" requiredMessage="#{bundle.CreateSessionEvaluationRequiredMessage_typeSession}"/>
+                    <h:outputLabel value="#{bundle.CreateSessionEvaluationLabel_dateDebut}" for="dateDebut" />
+                    <h:inputText id="dateDebut" value="#{sessionEvaluationController.selected.dateDebut}" title="#{bundle.CreateSessionEvaluationTitle_dateDebut}" required="true" requiredMessage="#{bundle.CreateSessionEvaluationRequiredMessage_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateSessionEvaluationLabel_dateFin}" for="dateFin" />
+                    <h:inputText id="dateFin" value="#{sessionEvaluationController.selected.dateFin}" title="#{bundle.CreateSessionEvaluationTitle_dateFin}" required="true" requiredMessage="#{bundle.CreateSessionEvaluationRequiredMessage_dateFin}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateSessionEvaluationLabel_idEtablissement}" for="idEtablissement" />
+                    <h:selectOneMenu id="idEtablissement" value="#{sessionEvaluationController.selected.idEtablissement}" title="#{bundle.CreateSessionEvaluationTitle_idEtablissement}" required="true" requiredMessage="#{bundle.CreateSessionEvaluationRequiredMessage_idEtablissement}">
+                        <f:selectItems value="#{etablissementController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateSessionEvaluationLabel_libelle}" for="libelle" />
+                    <h:inputText id="libelle" value="#{sessionEvaluationController.selected.libelle}" title="#{bundle.CreateSessionEvaluationTitle_libelle}" required="true" requiredMessage="#{bundle.CreateSessionEvaluationRequiredMessage_libelle}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{sessionEvaluationController.create}" value="#{bundle.CreateSessionEvaluationSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{sessionEvaluationController.prepareList}" value="#{bundle.CreateSessionEvaluationShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateSessionEvaluationIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

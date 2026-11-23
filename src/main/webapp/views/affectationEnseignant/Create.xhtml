@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateAffectationEnseignantTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateAffectationEnseignantLabel_idAffectation}" for="idAffectation" />
+                    <h:inputText id="idAffectation" value="#{affectationEnseignantController.selected.idAffectation}" title="#{bundle.CreateAffectationEnseignantTitle_idAffectation}" required="true" requiredMessage="#{bundle.CreateAffectationEnseignantRequiredMessage_idAffectation}"/>
+                    <h:outputLabel value="#{bundle.CreateAffectationEnseignantLabel_dateDebut}" for="dateDebut" />
+                    <h:inputText id="dateDebut" value="#{affectationEnseignantController.selected.dateDebut}" title="#{bundle.CreateAffectationEnseignantTitle_dateDebut}" required="true" requiredMessage="#{bundle.CreateAffectationEnseignantRequiredMessage_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateAffectationEnseignantLabel_dateFin}" for="dateFin" />
+                    <h:inputText id="dateFin" value="#{affectationEnseignantController.selected.dateFin}" title="#{bundle.CreateAffectationEnseignantTitle_dateFin}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateAffectationEnseignantLabel_idEnseignant}" for="idEnseignant" />
+                    <h:selectOneMenu id="idEnseignant" value="#{affectationEnseignantController.selected.idEnseignant}" title="#{bundle.CreateAffectationEnseignantTitle_idEnseignant}" required="true" requiredMessage="#{bundle.CreateAffectationEnseignantRequiredMessage_idEnseignant}">
+                        <f:selectItems value="#{enseignantController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateAffectationEnseignantLabel_idUeMatiere}" for="idUeMatiere" />
+                    <h:selectOneMenu id="idUeMatiere" value="#{affectationEnseignantController.selected.idUeMatiere}" title="#{bundle.CreateAffectationEnseignantTitle_idUeMatiere}" required="true" requiredMessage="#{bundle.CreateAffectationEnseignantRequiredMessage_idUeMatiere}">
+                        <f:selectItems value="#{ueMatiereController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateAffectationEnseignantLabel_statut}" for="statut" />
+                    <h:inputText id="statut" value="#{affectationEnseignantController.selected.statut}" title="#{bundle.CreateAffectationEnseignantTitle_statut}" required="true" requiredMessage="#{bundle.CreateAffectationEnseignantRequiredMessage_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{affectationEnseignantController.create}" value="#{bundle.CreateAffectationEnseignantSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{affectationEnseignantController.prepareList}" value="#{bundle.CreateAffectationEnseignantShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateAffectationEnseignantIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

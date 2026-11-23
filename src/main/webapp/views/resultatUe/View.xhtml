@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewResultatUeTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewResultatUeLabel_idResultatUe}"/>
+                    <h:outputText value="#{resultatUeController.selected.idResultatUe}" title="#{bundle.ViewResultatUeTitle_idResultatUe}"/>
+                    <h:outputText value="#{bundle.ViewResultatUeLabel_creditsTotaux}"/>
+                    <h:outputText value="#{resultatUeController.selected.creditsTotaux}" title="#{bundle.ViewResultatUeTitle_creditsTotaux}"/>
+                    <h:outputText value="#{bundle.ViewResultatUeLabel_creditsAcquis}"/>
+                    <h:outputText value="#{resultatUeController.selected.creditsAcquis}" title="#{bundle.ViewResultatUeTitle_creditsAcquis}"/>
+                    <h:outputText value="#{bundle.ViewResultatUeLabel_statutValidation}"/>
+                    <h:outputText value="#{resultatUeController.selected.statutValidation}" title="#{bundle.ViewResultatUeTitle_statutValidation}"/>
+                    <h:outputText value="#{bundle.ViewResultatUeLabel_idProgrammeUe}"/>
+                    <h:outputText value="#{resultatUeController.selected.idProgrammeUe}" title="#{bundle.ViewResultatUeTitle_idProgrammeUe}"/>
+                    <h:outputText value="#{bundle.ViewResultatUeLabel_idVersionCalcul}"/>
+                    <h:outputText value="#{resultatUeController.selected.idVersionCalcul}" title="#{bundle.ViewResultatUeTitle_idVersionCalcul}"/>
+                    <h:outputText value="#{bundle.ViewResultatUeLabel_moyenne}"/>
+                    <h:outputText value="#{resultatUeController.selected.moyenne}" title="#{bundle.ViewResultatUeTitle_moyenne}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{resultatUeController.destroyAndView}" value="#{bundle.ViewResultatUeDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewResultatUeEditLink}"/>
+                <br />
+                <h:commandLink action="#{resultatUeController.prepareCreate}" value="#{bundle.ViewResultatUeCreateLink}" />
+                <br />
+                <h:commandLink action="#{resultatUeController.prepareList}" value="#{bundle.ViewResultatUeShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewResultatUeIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

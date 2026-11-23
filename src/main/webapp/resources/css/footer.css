@@ -1,0 +1,76 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : 9 nov. 2026, 00:41:40
+    Author     : ADMIN
+*/
+
+:root {
+    --graphite: #191B24;
+    --graphite-soft: #242733;
+    --graphite-light: #303442;
+
+    --ivory: #F3F0E8;
+    --ivory-light: #FAF9F5;
+    --white: #FFFFFF;
+
+    --lime: #D5ED72;
+    --lime-dark: #B9D451;
+
+    --coral: #F0785D;
+    --coral-soft: #FFF0EB;
+
+    --text: #252733;
+    --text-soft: #686B77;
+    --text-muted: #9699A3;
+
+    --border: #E9E7E0;
+    --border-dark: rgba(255,255,255,.08);
+
+    --success: #438A68;
+    --success-soft: #EAF5EF;
+
+    --warning: #BA8734;
+    --warning-soft: #FFF5DF;
+
+    --danger: #C45E51;
+    --danger-soft: #FCEDE9;
+
+    --blue-soft: #EEF0F9;
+
+    --sidebar-width: 258px;
+
+    --radius-sm: 10px;
+    --radius-md: 15px;
+    --radius-lg: 20px;
+    --radius-xl: 25px;
+
+    --shadow-sm: 0 3px 12px rgba(25,27,36,.04);
+    --shadow-md: 0 10px 30px rgba(25,27,36,.07);
+    --shadow-lg: 0 20px 55px rgba(25,27,36,.13);
+
+    --transition: .25s ease;
+}
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 35px;
+    border-top: 1px solid var(--border);
+    color: #a1a3aa;
+    font-size: 9px;
+}
+
+.footer-dot {
+    padding: 0 5px;
+    color: var(--coral);
+    font-size: 7px;
+}
+
+.sidebar-overlay {
+    display: none;
+}

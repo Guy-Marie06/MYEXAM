@@ -1,0 +1,597 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Espace Administrateur - MYEXAM</title>
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+          rel="stylesheet"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <!-- CSS -->
+    <h:outputStylesheet library="css" name="admin.css"/>
+    <h:outputStylesheet library="css" name="header.css"/>
+    <h:outputStylesheet library="css" name="footer.css"/>
+</h:head>
+
+<h:body>
+        
+
+    <h:form id="adminDataForm" style="display:none">
+
+        <h:inputHidden
+            id="comptesUtilisateursJson"
+            value="#{gestionComptesController.utilisateursJson}" />
+
+        <h:inputHidden
+            id="compteId"
+            value="#{gestionComptesController.compteId}" />
+
+        <h:inputHidden
+            id="nom"
+            value="#{gestionComptesController.nom}" />
+
+        <h:inputHidden
+            id="prenom"
+            value="#{gestionComptesController.prenom}" />
+
+        <h:inputHidden
+            id="email"
+            value="#{gestionComptesController.email}" />
+
+        <h:inputHidden
+            id="statut"
+            value="#{gestionComptesController.statut}" />
+        
+        
+        <h:inputHidden id="nouveauNom"
+            value="#{gestionComptesController.nouveauNom}" />
+
+        <h:inputHidden id="nouveauPrenom"
+            value="#{gestionComptesController.nouveauPrenom}" />
+
+        <h:inputHidden id="nouvelEmail"
+            value="#{gestionComptesController.nouvelEmail}" />
+
+        <h:inputHidden id="nouveauMotDePasse"
+            value="#{gestionComptesController.nouveauMotDePasse}" />
+
+        <h:inputHidden id="confirmationMotDePasse"
+            value="#{gestionComptesController.confirmationMotDePasse}" />
+
+        <h:inputHidden id="nouveauRole"
+            value="#{gestionComptesController.nouveauRole}" />
+
+        <h:inputHidden id="matricule"
+            value="#{gestionComptesController.matricule}" />
+
+        <h:inputHidden id="specialite"
+            value="#{gestionComptesController.specialite}" />
+        
+        
+        <!-- DONNÉES DES FILIÈRES -->
+        <h:inputHidden
+            id="filieresJson"
+            value="#{structureAcademiqueController.filieresJson}" />
+
+        <!-- DONNÉES DES NIVEAUX -->
+        <h:inputHidden
+            id="niveauxJson"
+            value="#{structureAcademiqueController.niveauxJson}" />
+
+        <!-- DONNÉES DES CLASSES -->
+        <h:inputHidden
+            id="classesJson"
+            value="#{structureAcademiqueController.classesJson}" />
+
+        <!-- CHAMPS DE GESTION DE LA STRUCTURE ACADÉMIQUE -->
+        <h:inputHidden
+            id="structureAction"
+            value="#{structureAcademiqueController.structureAction}" />
+
+        <h:inputHidden
+            id="structureId"
+            value="#{structureAcademiqueController.structureId}" />
+
+        <h:inputHidden
+            id="structureCode"
+            value="#{structureAcademiqueController.structureCode}" />
+
+        <h:inputHidden
+            id="structureLibelle"
+            value="#{structureAcademiqueController.structureLibelle}" />
+
+        <h:inputHidden
+            id="structureOrdre"
+            value="#{structureAcademiqueController.structureOrdre}" />
+
+        <h:inputHidden
+            id="structureFiliereId"
+            value="#{structureAcademiqueController.structureFiliereId}" />
+
+        <h:inputHidden
+            id="structureNiveauId"
+            value="#{structureAcademiqueController.structureNiveauId}" />
+
+        <!-- COMMANDE AJAX UNIQUE -->
+        <h:commandButton
+            id="gererStructure"
+            action="#{structureAcademiqueController.executerOperation}"
+            value="Exécuter">
+
+            <f:ajax
+                execute="@this structureAction structureId structureCode structureLibelle structureOrdre structureFiliereId structureNiveauId"
+                render="filieresJson niveauxJson classesJson structureOperationResult"
+                onevent="actualiserStructureApresAjax" />
+
+        </h:commandButton>
+        
+        <h:inputHidden
+            id="operationResult"
+            value="#{gestionComptesController.operationResult}" />
+
+        <h:commandButton
+            id="enregistrerCompte"
+            action="#{gestionComptesController.mettreAJourCompte}"
+            value="Enregistrer">
+
+            <f:ajax
+                execute="@form"
+                render="comptesUtilisateursJson operationResult"
+                onevent="actualiserComptesApresAjax" />
+
+        </h:commandButton>
+                
+        <h:commandButton id="creerCompte"
+                        action="#{gestionComptesController.creerCompte}"
+                        value="Créer">
+
+            <f:ajax
+                execute="@this nouveauNom nouveauPrenom nouvelEmail nouveauMotDePasse confirmationMotDePasse nouveauRole matricule specialite"
+                render="comptesUtilisateursJson operationResult"
+                onevent="actualiserApresCreationCompte" />
+
+        </h:commandButton>
+        
+        
+        <h:inputHidden
+            id="structureOperationResult"
+            value="#{structureAcademiqueController.operationResult}" />
+        
+        <!-- PROFILS ACADEMIQUES ET INSCRIPTIONS -->
+        <h:inputHidden id="profilsEtudiantsJson" value="#{gestionProfilsAcademiquesController.etudiantsJson}" />
+        <h:inputHidden id="profilsEnseignantsJson" value="#{gestionProfilsAcademiquesController.enseignantsJson}" />
+        <h:inputHidden id="profilsResponsablesJson" value="#{gestionProfilsAcademiquesController.responsablesJson}" />
+        <h:inputHidden id="profilsInscriptionsJson" value="#{gestionProfilsAcademiquesController.inscriptionsJson}" />
+        <h:inputHidden id="profilsEtudiantsOptionsJson" value="#{gestionProfilsAcademiquesController.etudiantsOptionsJson}" />
+        <h:inputHidden id="profilsClassesOptionsJson" value="#{gestionProfilsAcademiquesController.classesOptionsJson}" />
+        <h:inputHidden id="profilsAnneesOptionsJson" value="#{gestionProfilsAcademiquesController.anneesOptionsJson}" />
+        <h:inputHidden id="profilsAction" value="#{gestionProfilsAcademiquesController.action}" />
+        <h:inputHidden id="profilsProfilId" value="#{gestionProfilsAcademiquesController.profilId}" />
+        <h:inputHidden id="profilsMatricule" value="#{gestionProfilsAcademiquesController.matricule}" />
+        <h:inputHidden id="profilsSpecialite" value="#{gestionProfilsAcademiquesController.specialite}" />
+        <h:inputHidden id="profilsInscriptionId" value="#{gestionProfilsAcademiquesController.inscriptionId}" />
+        <h:inputHidden id="profilsEtudiantId" value="#{gestionProfilsAcademiquesController.etudiantId}" />
+        <h:inputHidden id="profilsClasseId" value="#{gestionProfilsAcademiquesController.classeId}" />
+        <h:inputHidden id="profilsAnneeId" value="#{gestionProfilsAcademiquesController.anneeId}" />
+        <h:inputHidden id="profilsOperationResult" value="#{gestionProfilsAcademiquesController.operationResult}" />
+        <h:commandButton id="gererProfils" action="#{gestionProfilsAcademiquesController.executerOperation}" value="Exécuter" style="display:none">
+            <f:ajax execute="@this profilsAction profilsProfilId profilsMatricule profilsSpecialite profilsInscriptionId profilsEtudiantId profilsClasseId profilsAnneeId"
+                    render="profilsEtudiantsJson profilsEnseignantsJson profilsResponsablesJson profilsInscriptionsJson profilsEtudiantsOptionsJson profilsClassesOptionsJson profilsAnneesOptionsJson profilsOperationResult"
+                    onevent="actualiserProfilsApresAjax" />
+        </h:commandButton>
+
+        <!-- GESTION DES ANNEES ACADEMIQUES -->
+        <h:inputHidden id="anneesJson"
+                       value="#{gestionAnneesAcademiquesController.anneesJson}" />
+
+        <h:inputHidden id="anneeAction"
+                       value="#{gestionAnneesAcademiquesController.action}" />
+
+        <h:inputHidden id="anneeId"
+                       value="#{gestionAnneesAcademiquesController.id}" />
+
+        <h:inputHidden id="anneeLibelle"
+                       value="#{gestionAnneesAcademiquesController.libelle}" />
+
+        <h:inputHidden id="anneeDateDebut"
+                       value="#{gestionAnneesAcademiquesController.dateDebut}" />
+
+        <h:inputHidden id="anneeDateFin"
+                       value="#{gestionAnneesAcademiquesController.dateFin}" />
+
+        <h:inputHidden id="anneeStatut"
+                       value="#{gestionAnneesAcademiquesController.statut}" />
+
+        <h:inputHidden id="anneeOperationResult"
+                       value="#{gestionAnneesAcademiquesController.operationResult}" />
+
+        <!-- CATALOGUE PEDAGOGIQUE ET SALLES -->
+        <h:inputHidden id="uesJson" value="#{gestionCatalogueSallesController.uesJson}" />
+        <h:inputHidden id="matieresJson" value="#{gestionCatalogueSallesController.matieresJson}" />
+        <h:inputHidden id="sallesJson" value="#{gestionCatalogueSallesController.sallesJson}" />
+        <h:inputHidden id="catalogueAction" value="#{gestionCatalogueSallesController.action}" />
+        <h:inputHidden id="catalogueId" value="#{gestionCatalogueSallesController.id}" />
+        <h:inputHidden id="catalogueCode" value="#{gestionCatalogueSallesController.code}" />
+        <h:inputHidden id="catalogueLibelle" value="#{gestionCatalogueSallesController.libelle}" />
+        <h:inputHidden id="catalogueDescription" value="#{gestionCatalogueSallesController.description}" />
+        <h:inputHidden id="catalogueCapacite" value="#{gestionCatalogueSallesController.capacite}" />
+        <h:inputHidden id="catalogueLocalisation" value="#{gestionCatalogueSallesController.localisation}" />
+        <h:inputHidden id="catalogueOperationResult" value="#{gestionCatalogueSallesController.operationResult}" />
+        <h:commandButton id="gererCatalogueSalles" action="#{gestionCatalogueSallesController.executerOperation}" value="Exécuter" style="display:none">
+            <f:ajax execute="@this catalogueAction catalogueId catalogueCode catalogueLibelle catalogueDescription catalogueCapacite catalogueLocalisation"
+                    render="uesJson matieresJson sallesJson catalogueOperationResult"
+                    onevent="actualiserCatalogueSallesApresAjax" />
+        </h:commandButton>
+
+        <!-- PROGRAMMES ACADEMIQUES VERSIONNES -->
+        <h:inputHidden id="programmesJson" value="#{gestionProgrammesAcademiquesController.programmesJson}" />
+        <h:inputHidden id="programmesClassesJson" value="#{gestionProgrammesAcademiquesController.classesOptionsJson}" />
+        <h:inputHidden id="programmesAnneesJson" value="#{gestionProgrammesAcademiquesController.anneesOptionsJson}" />
+        <h:inputHidden id="programmesSemestresJson" value="#{gestionProgrammesAcademiquesController.semestresOptionsJson}" />
+        <h:inputHidden id="programmesUesJson" value="#{gestionProgrammesAcademiquesController.uesOptionsJson}" />
+        <h:inputHidden id="programmesMatieresJson" value="#{gestionProgrammesAcademiquesController.matieresOptionsJson}" />
+        <h:inputHidden id="programmeAction" value="#{gestionProgrammesAcademiquesController.action}" />
+        <h:inputHidden id="programmeId" value="#{gestionProgrammesAcademiquesController.programmeId}" />
+        <h:inputHidden id="programmeClasseId" value="#{gestionProgrammesAcademiquesController.classeId}" />
+        <h:inputHidden id="programmeAnneeId" value="#{gestionProgrammesAcademiquesController.anneeId}" />
+        <h:inputHidden id="programmeSemestreId" value="#{gestionProgrammesAcademiquesController.semestreId}" />
+        <h:inputHidden id="programmeUeId" value="#{gestionProgrammesAcademiquesController.ueId}" />
+        <h:inputHidden id="programmeMatiereId" value="#{gestionProgrammesAcademiquesController.matiereId}" />
+        <h:inputHidden id="programmeCredits" value="#{gestionProgrammesAcademiquesController.credits}" />
+        <h:inputHidden id="programmeRattachementId" value="#{gestionProgrammesAcademiquesController.id}" />
+        <h:inputHidden id="programmeOperationResult" value="#{gestionProgrammesAcademiquesController.operationResult}" />
+        <h:commandButton id="gererProgrammes" action="#{gestionProgrammesAcademiquesController.executerOperation}" value="Exécuter" style="display:none">
+            <f:ajax execute="@this programmeAction programmeId programmeClasseId programmeAnneeId programmeSemestreId programmeUeId programmeMatiereId programmeCredits programmeRattachementId"
+                    render="programmesJson programmesClassesJson programmesAnneesJson programmesSemestresJson programmesUesJson programmesMatieresJson programmeOperationResult"
+                    onevent="actualiserProgrammesApresAjax" />
+        </h:commandButton>
+
+        <h:commandButton id="gererAnnee"
+                         action="#{gestionAnneesAcademiquesController.executerOperation}"
+                         value="Exécuter"
+                         style="display:none">
+
+            <f:ajax execute="@this anneeAction anneeId anneeLibelle anneeDateDebut anneeDateFin anneeStatut"
+                    render="anneesJson anneeOperationResult"
+                    onevent="actualiserAnneesApresAjax" />
+
+        </h:commandButton>
+
+        <!-- REGLES DE NOTATION ET DE VALIDATION -->
+        <h:inputHidden id="reglesJson" value="#{gestionReglesAcademiquesController.reglesJson}" />
+        <h:inputHidden id="programmesReglesJson" value="#{gestionReglesAcademiquesController.programmesJson}" />
+        <h:inputHidden id="regleAction" value="#{gestionReglesAcademiquesController.action}" />
+        <h:inputHidden id="regleType" value="#{gestionReglesAcademiquesController.typeRegle}" />
+        <h:inputHidden id="regleId" value="#{gestionReglesAcademiquesController.id}" />
+        <h:inputHidden id="regleComposante" value="#{gestionReglesAcademiquesController.composante}" />
+        <h:inputHidden id="regleTypeEvaluation" value="#{gestionReglesAcademiquesController.typeEvaluation}" />
+        <h:inputHidden id="reglePonderation" value="#{gestionReglesAcademiquesController.ponderation}" />
+        <h:inputHidden id="regleObligatoire" value="#{gestionReglesAcademiquesController.obligatoire}" />
+        <h:inputHidden id="regleOrdre" value="#{gestionReglesAcademiquesController.ordre}" />
+        <h:inputHidden id="regleNiveauApplication" value="#{gestionReglesAcademiquesController.niveauApplication}" />
+        <h:inputHidden id="regleMoyenneMinimale" value="#{gestionReglesAcademiquesController.moyenneMinimale}" />
+        <h:inputHidden id="regleCompensationAutorisee" value="#{gestionReglesAcademiquesController.compensationAutorisee}" />
+        <h:inputHidden id="regleNoteEliminatoire" value="#{gestionReglesAcademiquesController.noteEliminatoire}" />
+        <h:inputHidden id="regleValeurNoteEliminatoire" value="#{gestionReglesAcademiquesController.valeurNoteEliminatoire}" />
+        <h:inputHidden id="regleDateDebut" value="#{gestionReglesAcademiquesController.dateDebut}" />
+        <h:inputHidden id="regleDateFin" value="#{gestionReglesAcademiquesController.dateFin}" />
+        <h:inputHidden id="regleProgrammeId" value="#{gestionReglesAcademiquesController.idProgramme}" />
+        <h:inputHidden id="regleOperationResult" value="#{gestionReglesAcademiquesController.operationResult}" />
+        <h:commandButton id="gererRegle" action="#{gestionReglesAcademiquesController.executerOperation}" value="Enregistrer" style="display:none">
+            <f:ajax execute="@this regleAction regleType regleId regleComposante regleTypeEvaluation reglePonderation regleObligatoire regleOrdre regleNiveauApplication regleMoyenneMinimale regleCompensationAutorisee regleNoteEliminatoire regleValeurNoteEliminatoire regleDateDebut regleDateFin regleProgrammeId"
+                    render="reglesJson programmesReglesJson regleOperationResult"
+                    onevent="actualiserReglesApresAjax" />
+        </h:commandButton>
+
+        <!-- PARAMETRES DE L'ETABLISSEMENT CONNECTE -->
+        <h:inputHidden id="etablissementJson" value="#{gestionEtablissementController.etablissementJson}" />
+        <h:inputHidden id="etablissementNom" value="#{gestionEtablissementController.nom}" />
+        <h:inputHidden id="etablissementSigle" value="#{gestionEtablissementController.sigle}" />
+        <h:inputHidden id="etablissementAdresse" value="#{gestionEtablissementController.adresse}" />
+        <h:inputHidden id="etablissementEmail" value="#{gestionEtablissementController.email}" />
+        <h:inputHidden id="etablissementTelephone" value="#{gestionEtablissementController.telephone}" />
+        <h:inputHidden id="etablissementOperationResult" value="#{gestionEtablissementController.operationResult}" />
+        <h:commandButton id="enregistrerEtablissement" action="#{gestionEtablissementController.enregistrer}" value="Enregistrer" style="display:none">
+            <f:ajax execute="@this etablissementNom etablissementSigle etablissementAdresse etablissementEmail etablissementTelephone"
+                    render="etablissementJson etablissementOperationResult"
+                    onevent="actualiserEtablissementApresAjax" />
+        </h:commandButton>
+
+    
+        <!-- AFFECTATIONS, SESSIONS, EVALUATIONS ET BULLETINS -->
+        <h:inputHidden id="affectationsPlanificationJson" value="#{gestionPlanificationAcademiqueController.affectationsJson}" />
+        <h:inputHidden id="sessionsPlanificationJson" value="#{gestionPlanificationAcademiqueController.sessionsJson}" />
+        <h:inputHidden id="evaluationsPlanificationJson" value="#{gestionPlanificationAcademiqueController.evaluationsJson}" />
+        <h:inputHidden id="bulletinsPlanificationJson" value="#{gestionPlanificationAcademiqueController.bulletinsJson}" />
+        <h:inputHidden id="planifEnseignantsOptionsJson" value="#{gestionPlanificationAcademiqueController.enseignantsOptionsJson}" />
+        <h:inputHidden id="planifUeMatieresOptionsJson" value="#{gestionPlanificationAcademiqueController.ueMatieresOptionsJson}" />
+        <h:inputHidden id="planifProgrammesOptionsJson" value="#{gestionPlanificationAcademiqueController.programmesOptionsJson}" />
+        <h:inputHidden id="planifSallesOptionsJson" value="#{gestionPlanificationAcademiqueController.sallesOptionsJson}" />
+        <h:inputHidden id="planifAffectationsOptionsJson" value="#{gestionPlanificationAcademiqueController.affectationsOptionsJson}" />
+        <h:inputHidden id="planifSessionsOptionsJson" value="#{gestionPlanificationAcademiqueController.sessionsOptionsJson}" />
+        <h:inputHidden id="planifEvaluationsOptionsJson" value="#{gestionPlanificationAcademiqueController.evaluationsOptionsJson}" />
+        <h:inputHidden id="planifAction" value="#{gestionPlanificationAcademiqueController.action}" />
+        <h:inputHidden id="planifId" value="#{gestionPlanificationAcademiqueController.id}" />
+        <h:inputHidden id="planifEnseignantId" value="#{gestionPlanificationAcademiqueController.enseignantId}" />
+        <h:inputHidden id="planifUeMatiereId" value="#{gestionPlanificationAcademiqueController.ueMatiereId}" />
+        <h:inputHidden id="planifDateDebut" value="#{gestionPlanificationAcademiqueController.dateDebut}" />
+        <h:inputHidden id="planifDateFin" value="#{gestionPlanificationAcademiqueController.dateFin}" />
+        <h:inputHidden id="planifTypeSession" value="#{gestionPlanificationAcademiqueController.typeSession}" />
+        <h:inputHidden id="planifLibelle" value="#{gestionPlanificationAcademiqueController.libelle}" />
+        <h:inputHidden id="planifProgrammeIds" value="#{gestionPlanificationAcademiqueController.programmeIds}" />
+        <h:inputHidden id="planifSessionId" value="#{gestionPlanificationAcademiqueController.sessionId}" />
+        <h:inputHidden id="planifAffectationId" value="#{gestionPlanificationAcademiqueController.affectationId}" />
+        <h:inputHidden id="planifSalleId" value="#{gestionPlanificationAcademiqueController.salleId}" />
+        <h:inputHidden id="planifTypeEvaluation" value="#{gestionPlanificationAcademiqueController.typeEvaluation}" />
+        <h:inputHidden id="planifDateEvaluation" value="#{gestionPlanificationAcademiqueController.dateEvaluation}" />
+        <h:inputHidden id="planifHeureDebut" value="#{gestionPlanificationAcademiqueController.heureDebut}" />
+        <h:inputHidden id="planifDuree" value="#{gestionPlanificationAcademiqueController.duree}" />
+        <h:inputHidden id="planifEvaluationOrigineId" value="#{gestionPlanificationAcademiqueController.evaluationOrigineId}" />
+        <h:inputHidden id="planifOperationResult" value="#{gestionPlanificationAcademiqueController.operationResult}" />
+        <h:commandButton id="gererPlanification" action="#{gestionPlanificationAcademiqueController.executerOperation}" value="Exécuter" style="display:none">
+            <f:ajax execute="@this planifAction planifId planifEnseignantId planifUeMatiereId planifDateDebut planifDateFin planifTypeSession planifLibelle planifProgrammeIds planifSessionId planifAffectationId planifSalleId planifTypeEvaluation planifDateEvaluation planifHeureDebut planifDuree planifEvaluationOrigineId"
+                    render="affectationsPlanificationJson sessionsPlanificationJson evaluationsPlanificationJson bulletinsPlanificationJson planifEnseignantsOptionsJson planifUeMatieresOptionsJson planifProgrammesOptionsJson planifSallesOptionsJson planifAffectationsOptionsJson planifSessionsOptionsJson planifEvaluationsOptionsJson planifOperationResult"
+                    onevent="actualiserPlanificationApresAjax" />
+        </h:commandButton>
+</h:form>
+    
+
+    <div class="app-shell">
+
+        <!-- Superposition mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">
+                    <span class="brand-symbol">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                </div>
+
+                <div class="brand-text">
+                    <span class="brand-name">MYEXAM</span>
+                    <span class="brand-caption">ACADEMIC MANAGEMENT</span>
+                </div>
+
+                <button class="sidebar-close" id="sidebarClose" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-label">ESPACE ADMINISTRATEUR</div>
+
+            <nav class="navigation" id="mainNavigation">
+
+                <a href="#" class="nav-link active" data-page="overview">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Accueil</span>
+                </a>
+
+                <div class="nav-group">
+                    <button class="nav-group-toggle" type="button">
+                        <span>
+                            <i class="fa-solid fa-users"></i>
+                            Utilisateurs
+                        </span>
+                        <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                    </button>
+
+                    <div class="nav-submenu">                        
+                        <a href="#" class="nav-sublink" data-page="accounts">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span>Comptes utilisateurs</span>
+                        </a>
+
+                        <a href="#" class="nav-sublink" data-page="students">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            Étudiants
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="teachers">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            Enseignants
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="managers">
+                            <i class="fa-solid fa-user-tie"></i>
+                            Responsables
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="enrollments">
+                            <i class="fa-solid fa-file-signature"></i>
+                            Inscriptions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-group">
+                    <button class="nav-group-toggle" type="button">
+                        <span>
+                            <i class="fa-solid fa-sitemap"></i>
+                            Organisation académique
+                        </span>
+                        <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                    </button>
+
+                    <div class="nav-submenu">
+                        <a href="#" class="nav-sublink" data-page="academic-years">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            Années académiques
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="tracks">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            Filières
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="levels">
+                            <i class="fa-solid fa-layer-group"></i>
+                            Niveaux
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="classes">
+                            <i class="fa-solid fa-people-group"></i>
+                            Classes
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-group">
+                    <button class="nav-group-toggle" type="button">
+                        <span>
+                            <i class="fa-solid fa-book-open"></i>
+                            Programmes pédagogiques
+                        </span>
+                        <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                    </button>
+
+                    <div class="nav-submenu">
+                        <a href="#" class="nav-sublink" data-page="semesters">
+                            <i class="fa-solid fa-calendar-week"></i>
+                            Semestres
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="ues">
+                            <i class="fa-solid fa-book"></i>
+                            Unités d'enseignement
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="subjects">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                            Matières
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="program-versions">
+                            <i class="fa-solid fa-code-branch"></i>
+                            Versions des programmes
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#" class="nav-link" data-page="assignments">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>Affectations enseignants</span>
+                </a>
+
+                <div class="nav-group">
+                    <button class="nav-group-toggle" type="button">
+                        <span>
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            Évaluations
+                        </span>
+                        <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                    </button>
+
+                    <div class="nav-submenu">
+                        <a href="#" class="nav-sublink" data-page="sessions">
+                            <i class="fa-solid fa-calendar-alt"></i>
+                            Sessions
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="evaluations">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Évaluations programmées
+                        </a>
+                        <a href="#" class="nav-sublink" data-page="rooms">
+                            <i class="fa-solid fa-door-open"></i>
+                            Salles
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-section-separator"></div>
+
+                <div class="sidebar-label">CONFIGURATION</div>
+
+                <a href="#" class="nav-link" data-page="rules">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Règles académiques</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="bulletins">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>Bulletins et archives</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Établissement</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <div class="help-icon">
+                        <i class="fa-regular fa-circle-question"></i>
+                    </div>
+                    <div>
+                        <strong>Besoin d'aide ?</strong>
+                        <span>Consulter le guide</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square help-arrow"></i>
+                </div>
+                                
+                <div class="profile-card">
+                    <div class="avatar avatar-dark">AD</div>
+
+                    <div class="profile-info">
+                        <strong>Administrateur</strong>
+                        <span>Administration</span>
+                    </div>
+
+                </div>
+                
+                <h:form id="logoutForm">
+                    <h:commandLink
+                        action="#{authentificationController.seDeconnecter}"
+                        styleClass="nav-link"
+                        style="color: #F0785D; margin-top: 20px;">
+                        
+                        <f:ajax disabled="true"/>
+
+                    <span class="nav-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+
+                    <span>Déconnexion</span>
+
+                    </h:commandLink>
+                </h:form>
+
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-area">
+            <ui:include src="/interfaces/components/header.xhtml"/>
+
+            <section class="page-content" id="pageContent">
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <span>Chargement de l'espace administrateur...</span>
+                </div>
+            </section>
+
+            <ui:include src="/interfaces/components/footer.xhtml"/>
+        </main>
+
+    </div>
+
+    <!-- TOASTS -->
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+    <!-- MODALS -->
+    <div id="modalRoot"></div>
+
+<!-- JavaScript -->
+<h:outputScript library="js" name="admin.js" target="body"/>
+
+</h:body>
+</html>

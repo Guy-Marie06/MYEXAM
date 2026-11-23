@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListDecisionConseilTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListDecisionConseilEmpty}" rendered="#{decisionConseilController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{decisionConseilController.items.rowCount > 0}">
+                    <h:outputText value="#{decisionConseilController.pagination.pageFirstItem + 1}..#{decisionConseilController.pagination.pageLastItem + 1}/#{decisionConseilController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{decisionConseilController.previous}" value="#{bundle.Previous} #{decisionConseilController.pagination.pageSize}" rendered="#{decisionConseilController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{decisionConseilController.next}" value="#{bundle.Next} #{decisionConseilController.pagination.pageSize}" rendered="#{decisionConseilController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{decisionConseilController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDecisionConseilTitle_idDecision}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idDecision}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDecisionConseilTitle_dateDecision}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.dateDecision}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDecisionConseilTitle_idConseil}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idConseil}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDecisionConseilTitle_idInscription}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.idInscription}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDecisionConseilTitle_decision}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.decision}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDecisionConseilTitle_observation}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.observation}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{decisionConseilController.prepareView}" value="#{bundle.ListDecisionConseilViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{decisionConseilController.prepareEdit}" value="#{bundle.ListDecisionConseilEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{decisionConseilController.destroy}" value="#{bundle.ListDecisionConseilDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{decisionConseilController.prepareCreate}" value="#{bundle.ListDecisionConseilCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListDecisionConseilIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

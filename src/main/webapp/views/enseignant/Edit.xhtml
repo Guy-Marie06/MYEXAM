@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditEnseignantTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditEnseignantLabel_idEnseignant}" for="idEnseignant" />
+                    <h:inputText id="idEnseignant" value="#{enseignantController.selected.idEnseignant}" title="#{bundle.EditEnseignantTitle_idEnseignant}" required="true" requiredMessage="#{bundle.EditEnseignantRequiredMessage_idEnseignant}"/>
+                    <h:outputLabel value="#{bundle.EditEnseignantLabel_idUtilisateur}" for="idUtilisateur" />
+                    <h:selectOneMenu id="idUtilisateur" value="#{enseignantController.selected.idUtilisateur}" title="#{bundle.EditEnseignantTitle_idUtilisateur}" required="true" requiredMessage="#{bundle.EditEnseignantRequiredMessage_idUtilisateur}">
+                        <f:selectItems value="#{utilisateurController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditEnseignantLabel_matricule}" for="matricule" />
+                    <h:inputText id="matricule" value="#{enseignantController.selected.matricule}" title="#{bundle.EditEnseignantTitle_matricule}" required="true" requiredMessage="#{bundle.EditEnseignantRequiredMessage_matricule}"/>
+                    <h:outputLabel value="#{bundle.EditEnseignantLabel_specialite}" for="specialite" />
+                    <h:inputText id="specialite" value="#{enseignantController.selected.specialite}" title="#{bundle.EditEnseignantTitle_specialite}" />
+                </h:panelGrid>
+                <h:commandLink action="#{enseignantController.update}" value="#{bundle.EditEnseignantSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditEnseignantViewLink}"/>
+                <br />
+                <h:commandLink action="#{enseignantController.prepareList}" value="#{bundle.EditEnseignantShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditEnseignantIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

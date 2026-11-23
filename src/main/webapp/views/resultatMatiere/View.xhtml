@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewResultatMatiereTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewResultatMatiereLabel_idResultatMatiere}"/>
+                    <h:outputText value="#{resultatMatiereController.selected.idResultatMatiere}" title="#{bundle.ViewResultatMatiereTitle_idResultatMatiere}"/>
+                    <h:outputText value="#{bundle.ViewResultatMatiereLabel_moyenneFinale}"/>
+                    <h:outputText value="#{resultatMatiereController.selected.moyenneFinale}" title="#{bundle.ViewResultatMatiereTitle_moyenneFinale}"/>
+                    <h:outputText value="#{bundle.ViewResultatMatiereLabel_statutValidation}"/>
+                    <h:outputText value="#{resultatMatiereController.selected.statutValidation}" title="#{bundle.ViewResultatMatiereTitle_statutValidation}"/>
+                    <h:outputText value="#{bundle.ViewResultatMatiereLabel_idUeMatiere}"/>
+                    <h:outputText value="#{resultatMatiereController.selected.idUeMatiere}" title="#{bundle.ViewResultatMatiereTitle_idUeMatiere}"/>
+                    <h:outputText value="#{bundle.ViewResultatMatiereLabel_idVersionCalcul}"/>
+                    <h:outputText value="#{resultatMatiereController.selected.idVersionCalcul}" title="#{bundle.ViewResultatMatiereTitle_idVersionCalcul}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{resultatMatiereController.destroyAndView}" value="#{bundle.ViewResultatMatiereDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewResultatMatiereEditLink}"/>
+                <br />
+                <h:commandLink action="#{resultatMatiereController.prepareCreate}" value="#{bundle.ViewResultatMatiereCreateLink}" />
+                <br />
+                <h:commandLink action="#{resultatMatiereController.prepareList}" value="#{bundle.ViewResultatMatiereShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewResultatMatiereIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

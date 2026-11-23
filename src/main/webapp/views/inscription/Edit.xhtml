@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditInscriptionTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditInscriptionLabel_idInscription}" for="idInscription" />
+                    <h:inputText id="idInscription" value="#{inscriptionController.selected.idInscription}" title="#{bundle.EditInscriptionTitle_idInscription}" required="true" requiredMessage="#{bundle.EditInscriptionRequiredMessage_idInscription}"/>
+                    <h:outputLabel value="#{bundle.EditInscriptionLabel_dateInscription}" for="dateInscription" />
+                    <h:inputText id="dateInscription" value="#{inscriptionController.selected.dateInscription}" title="#{bundle.EditInscriptionTitle_dateInscription}" required="true" requiredMessage="#{bundle.EditInscriptionRequiredMessage_dateInscription}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.EditInscriptionLabel_idAnnee}" for="idAnnee" />
+                    <h:selectOneMenu id="idAnnee" value="#{inscriptionController.selected.idAnnee}" title="#{bundle.EditInscriptionTitle_idAnnee}" required="true" requiredMessage="#{bundle.EditInscriptionRequiredMessage_idAnnee}">
+                        <f:selectItems value="#{anneeAcademiqueController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditInscriptionLabel_idClasse}" for="idClasse" />
+                    <h:selectOneMenu id="idClasse" value="#{inscriptionController.selected.idClasse}" title="#{bundle.EditInscriptionTitle_idClasse}" required="true" requiredMessage="#{bundle.EditInscriptionRequiredMessage_idClasse}">
+                        <f:selectItems value="#{classeController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditInscriptionLabel_idEtudiant}" for="idEtudiant" />
+                    <h:selectOneMenu id="idEtudiant" value="#{inscriptionController.selected.idEtudiant}" title="#{bundle.EditInscriptionTitle_idEtudiant}" required="true" requiredMessage="#{bundle.EditInscriptionRequiredMessage_idEtudiant}">
+                        <f:selectItems value="#{etudiantController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.EditInscriptionLabel_statut}" for="statut" />
+                    <h:inputText id="statut" value="#{inscriptionController.selected.statut}" title="#{bundle.EditInscriptionTitle_statut}" required="true" requiredMessage="#{bundle.EditInscriptionRequiredMessage_statut}"/>
+                </h:panelGrid>
+                <h:commandLink action="#{inscriptionController.update}" value="#{bundle.EditInscriptionSaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditInscriptionViewLink}"/>
+                <br />
+                <h:commandLink action="#{inscriptionController.prepareList}" value="#{bundle.EditInscriptionShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditInscriptionIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

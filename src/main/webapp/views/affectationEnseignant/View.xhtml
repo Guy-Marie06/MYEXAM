@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewAffectationEnseignantTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewAffectationEnseignantLabel_idAffectation}"/>
+                    <h:outputText value="#{affectationEnseignantController.selected.idAffectation}" title="#{bundle.ViewAffectationEnseignantTitle_idAffectation}"/>
+                    <h:outputText value="#{bundle.ViewAffectationEnseignantLabel_dateDebut}"/>
+                    <h:outputText value="#{affectationEnseignantController.selected.dateDebut}" title="#{bundle.ViewAffectationEnseignantTitle_dateDebut}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewAffectationEnseignantLabel_dateFin}"/>
+                    <h:outputText value="#{affectationEnseignantController.selected.dateFin}" title="#{bundle.ViewAffectationEnseignantTitle_dateFin}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewAffectationEnseignantLabel_idEnseignant}"/>
+                    <h:outputText value="#{affectationEnseignantController.selected.idEnseignant}" title="#{bundle.ViewAffectationEnseignantTitle_idEnseignant}"/>
+                    <h:outputText value="#{bundle.ViewAffectationEnseignantLabel_idUeMatiere}"/>
+                    <h:outputText value="#{affectationEnseignantController.selected.idUeMatiere}" title="#{bundle.ViewAffectationEnseignantTitle_idUeMatiere}"/>
+                    <h:outputText value="#{bundle.ViewAffectationEnseignantLabel_statut}"/>
+                    <h:outputText value="#{affectationEnseignantController.selected.statut}" title="#{bundle.ViewAffectationEnseignantTitle_statut}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{affectationEnseignantController.destroyAndView}" value="#{bundle.ViewAffectationEnseignantDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewAffectationEnseignantEditLink}"/>
+                <br />
+                <h:commandLink action="#{affectationEnseignantController.prepareCreate}" value="#{bundle.ViewAffectationEnseignantCreateLink}" />
+                <br />
+                <h:commandLink action="#{affectationEnseignantController.prepareList}" value="#{bundle.ViewAffectationEnseignantShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewAffectationEnseignantIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>
